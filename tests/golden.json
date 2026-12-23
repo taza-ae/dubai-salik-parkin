@@ -1,0 +1,1303 @@
+{
+ "note": "Cases worked out by hand from the cited sources. Both libraries must give these answers.",
+ "cases": [
+  {
+   "id": "flat-first-day",
+   "call": "salik_toll",
+   "args": {
+    "when": "2007-07-01T08:00"
+   },
+   "expect": {
+    "aed": 4.0,
+    "vat": 0.0,
+    "total": 4.0,
+    "band": "flat"
+   },
+   "why": "The toll was AED 4 at any hour from the first day, 1 July 2007."
+  },
+  {
+   "id": "flat-last-day",
+   "call": "salik_toll",
+   "args": {
+    "when": "2025-01-30T18:00"
+   },
+   "expect": {
+    "aed": 4.0,
+    "total": 4.0
+   },
+   "why": "Variable pricing began the next day, so the evening peak of 30 January 2025 still cost AED 4."
+  },
+  {
+   "id": "variable-first-day-peak",
+   "call": "salik_toll",
+   "args": {
+    "when": "2025-01-31T08:00"
+   },
+   "expect": {
+    "aed": 6.0,
+    "vat": 0.0,
+    "total": 6.0,
+    "band": "peak"
+   },
+   "why": "Friday 31 January 2025, 8 am: morning peak (6 to 10 am) at AED 6; no VAT before June 2026."
+  },
+  {
+   "id": "variable-midday",
+   "call": "salik_toll",
+   "args": {
+    "when": "2025-06-03T12:00"
+   },
+   "expect": {
+    "aed": 4.0,
+    "band": "low_peak"
+   },
+   "why": "A Tuesday at noon: 10 am to 4 pm is AED 4."
+  },
+  {
+   "id": "variable-night",
+   "call": "salik_toll",
+   "args": {
+    "when": "2025-06-03T03:30"
+   },
+   "expect": {
+    "aed": 0.0,
+    "total": 0.0,
+    "band": "off_peak"
+   },
+   "why": "No toll between 1 am and 6 am."
+  },
+  {
+   "id": "edge-0559",
+   "call": "salik_toll",
+   "args": {
+    "when": "2025-06-03T05:59"
+   },
+   "expect": {
+    "aed": 0.0,
+    "band": "off_peak"
+   },
+   "why": "Edge of a band: one minute before the morning peak is still free."
+  },
+  {
+   "id": "edge-0600",
+   "call": "salik_toll",
+   "args": {
+    "when": "2025-06-03T06:00"
+   },
+   "expect": {
+    "aed": 6.0,
+    "band": "peak"
+   },
+   "why": "Edge of a band: the morning peak starts at 6:00."
+  },
+  {
+   "id": "edge-0959",
+   "call": "salik_toll",
+   "args": {
+    "when": "2025-06-03T09:59"
+   },
+   "expect": {
+    "aed": 6.0,
+    "band": "peak"
+   },
+   "why": "Edge of a band: the last minute of the morning peak."
+  },
+  {
+   "id": "edge-1000",
+   "call": "salik_toll",
+   "args": {
+    "when": "2025-06-03T10:00"
+   },
+   "expect": {
+    "aed": 4.0,
+    "band": "low_peak"
+   },
+   "why": "Edge of a band: the peak ends at 10:00."
+  },
+  {
+   "id": "edge-1600",
+   "call": "salik_toll",
+   "args": {
+    "when": "2025-06-03T16:00"
+   },
+   "expect": {
+    "aed": 6.0,
+    "band": "peak"
+   },
+   "why": "Edge of a band: the evening peak starts at 16:00."
+  },
+  {
+   "id": "edge-2000",
+   "call": "salik_toll",
+   "args": {
+    "when": "2025-06-03T20:00"
+   },
+   "expect": {
+    "aed": 4.0,
+    "band": "low_peak"
+   },
+   "why": "Edge of a band: the evening peak ends at 20:00."
+  },
+  {
+   "id": "edge-0059",
+   "call": "salik_toll",
+   "args": {
+    "when": "2025-06-03T00:59"
+   },
+   "expect": {
+    "aed": 4.0,
+    "band": "low_peak"
+   },
+   "why": "Edge of a band: the evening low-peak band runs to 1 am."
+  },
+  {
+   "id": "edge-0100",
+   "call": "salik_toll",
+   "args": {
+    "when": "2025-06-03T01:00"
+   },
+   "expect": {
+    "aed": 0.0,
+    "band": "off_peak"
+   },
+   "why": "Edge of a band: free from 1:00."
+  },
+  {
+   "id": "sunday",
+   "call": "salik_toll",
+   "args": {
+    "when": "2025-06-01T08:00"
+   },
+   "expect": {
+    "aed": 4.0
+   },
+   "why": "1 June 2025 was a Sunday: AED 4 even at peak hours."
+  },
+  {
+   "id": "sunday-holiday",
+   "call": "salik_toll",
+   "args": {
+    "when": "2025-06-01T08:00",
+    "holiday_or_event": true
+   },
+   "expect": {
+    "aed": 6.0
+   },
+   "why": "On a public holiday or event day the Monday to Saturday rates apply even on a Sunday."
+  },
+  {
+   "id": "ramadan-peak",
+   "call": "salik_toll",
+   "args": {
+    "when": "2026-03-02T10:00"
+   },
+   "expect": {
+    "aed": 6.0,
+    "ramadan": true,
+    "band": "peak"
+   },
+   "why": "Monday 2 March 2026 is inside Ramadan (18 February to 19 March): the peak is 9 am to 5 pm."
+  },
+  {
+   "id": "ramadan-morning",
+   "call": "salik_toll",
+   "args": {
+    "when": "2026-03-02T08:00"
+   },
+   "expect": {
+    "aed": 4.0,
+    "ramadan": true
+   },
+   "why": "In Ramadan 7 to 9 am is a low-peak band at AED 4."
+  },
+  {
+   "id": "ramadan-free",
+   "call": "salik_toll",
+   "args": {
+    "when": "2026-03-02T06:30"
+   },
+   "expect": {
+    "aed": 0.0,
+    "ramadan": true
+   },
+   "why": "In Ramadan the free hours are 2 am to 7 am."
+  },
+  {
+   "id": "ramadan-after-midnight",
+   "call": "salik_toll",
+   "args": {
+    "when": "2026-03-02T01:30"
+   },
+   "expect": {
+    "aed": 4.0,
+    "ramadan": true
+   },
+   "why": "In Ramadan the evening band runs to 2 am."
+  },
+  {
+   "id": "ramadan-year-unknown",
+   "call": "salik_toll",
+   "args": {
+    "when": "2027-03-01T10:00"
+   },
+   "expect": {
+    "aed": 4.0,
+    "ramadan": false
+   },
+   "why": "No dates for Ramadan 2027 are in the data, so the normal timetable is used unless the caller says otherwise: 10 am is AED 4."
+  },
+  {
+   "id": "ramadan-told-by-caller",
+   "call": "salik_toll",
+   "args": {
+    "when": "2027-03-01T10:00",
+    "ramadan": true
+   },
+   "expect": {
+    "aed": 6.0,
+    "ramadan": true
+   },
+   "why": "The caller says it is Ramadan: 10 am is in the 9 am to 5 pm peak."
+  },
+  {
+   "id": "vat-day-before",
+   "call": "salik_toll",
+   "args": {
+    "when": "2026-05-30T08:00"
+   },
+   "expect": {
+    "aed": 6.0,
+    "vat": 0.0,
+    "total": 6.0
+   },
+   "why": "Saturday 30 May 2026: the last charging Saturday before VAT."
+  },
+  {
+   "id": "vat-first-day",
+   "call": "salik_toll",
+   "args": {
+    "when": "2026-06-01T08:00"
+   },
+   "expect": {
+    "aed": 6.0,
+    "vat": 0.3,
+    "total": 6.3
+   },
+   "why": "From 1 June 2026, 5% VAT on top of each toll: 6.00 + 0.30."
+  },
+  {
+   "id": "vat-low-peak",
+   "call": "salik_toll",
+   "args": {
+    "when": "2026-12-21T12:00"
+   },
+   "expect": {
+    "aed": 4.0,
+    "vat": 0.2,
+    "total": 4.2
+   },
+   "why": "4.00 + 0.20 VAT."
+  },
+  {
+   "id": "maktoum-night-2012",
+   "call": "salik_toll",
+   "args": {
+    "when": "2012-12-10T23:00",
+    "gate": "Al Maktoum"
+   },
+   "expect": {
+    "total": 0.0,
+    "band": "free_window"
+   },
+   "why": "Al Maktoum Bridge was free from 10 pm to 6 am while the Floating Bridge was closed."
+  },
+  {
+   "id": "maktoum-day-2012",
+   "call": "salik_toll",
+   "args": {
+    "when": "2012-12-10T12:00",
+    "gate": "Al Maktoum"
+   },
+   "expect": {
+    "total": 4.0
+   },
+   "why": "By day the bridge cost AED 4 like every gate."
+  },
+  {
+   "id": "maktoum-friday-morning-2012",
+   "call": "salik_toll",
+   "args": {
+    "when": "2012-12-14T08:30",
+    "gate": "Al Maktoum"
+   },
+   "expect": {
+    "total": 0.0
+   },
+   "why": "On Fridays the free hours ran until 9 am."
+  },
+  {
+   "id": "maktoum-friday-9am-2012",
+   "call": "salik_toll",
+   "args": {
+    "when": "2012-12-14T09:00",
+    "gate": "Al Maktoum"
+   },
+   "expect": {
+    "total": 4.0
+   },
+   "why": "The free hours ended at 9 am sharp."
+  },
+  {
+   "id": "maktoum-friday-2018",
+   "call": "salik_toll",
+   "args": {
+    "when": "2018-06-01T12:00",
+    "gate": "Al Maktoum Bridge"
+   },
+   "expect": {
+    "total": 0.0
+   },
+   "why": "From 27 April 2017 the bridge was free from 10 pm on Thursday to 6 am on Saturday; 1 June 2018 was a Friday."
+  },
+  {
+   "id": "maktoum-saturday-2018",
+   "call": "salik_toll",
+   "args": {
+    "when": "2018-06-02T06:00",
+    "gate": "Al Maktoum"
+   },
+   "expect": {
+    "total": 4.0
+   },
+   "why": "The free period ended at 6 am on Saturday."
+  },
+  {
+   "id": "maktoum-sunday-2023",
+   "call": "salik_toll",
+   "args": {
+    "when": "2023-06-04T12:00",
+    "gate": "Al Maktoum"
+   },
+   "expect": {
+    "total": 0.0
+   },
+   "why": "After the weekend moved, the free day was Sunday (10 pm Saturday to 6 am Monday)."
+  },
+  {
+   "id": "maktoum-friday-2023",
+   "call": "salik_toll",
+   "args": {
+    "when": "2023-06-02T12:00",
+    "gate": "Al Maktoum"
+   },
+   "expect": {
+    "total": 4.0
+   },
+   "why": "Friday was a paid day again by 2023."
+  },
+  {
+   "id": "maktoum-sunday-2025",
+   "call": "salik_toll",
+   "args": {
+    "when": "2025-02-02T12:00",
+    "gate": "Al Maktoum"
+   },
+   "expect": {
+    "total": 4.0
+   },
+   "why": "With variable pricing the bridge lost its own free hours; a Sunday costs AED 4."
+  },
+  {
+   "id": "mamzar-pair",
+   "call": "salik_trip",
+   "args": {
+    "legs": [
+     {
+      "time": "2026-12-21T08:15",
+      "gates": [
+       "Al Mamzar North",
+       "Al Mamzar South"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "aed": 6.0,
+    "vat": 0.3,
+    "total": 6.3
+   },
+   "why": "The two Al Mamzar gates are charged once when passed in one direction within an hour."
+  },
+  {
+   "id": "safa-pair",
+   "call": "salik_trip",
+   "args": {
+    "legs": [
+     {
+      "time": "2026-12-21T12:15",
+      "gates": [
+       "Al Safa South",
+       "Al Safa North"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "aed": 4.0,
+    "total": 4.2
+   },
+   "why": "The two Al Safa gates are charged once."
+  },
+  {
+   "id": "mamzar-and-tunnel",
+   "call": "salik_trip",
+   "args": {
+    "legs": [
+     {
+      "time": "2026-12-21T12:15",
+      "gates": [
+       "Al Mamzar North",
+       "Airport Tunnel"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "aed": 8.0
+   },
+   "why": "Al Mamzar and Airport Tunnel are separate gates: two tolls."
+  },
+  {
+   "id": "barsha-safa-2012",
+   "call": "salik_trip",
+   "args": {
+    "legs": [
+     {
+      "time": "2012-05-21T08:15",
+      "gates": [
+       "Al Barsha",
+       "Al Safa"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "aed": 4.0
+   },
+   "why": "From 2008 to February 2017 Al Barsha and Al Safa were charged once in one journey."
+  },
+  {
+   "id": "barsha-safa-2018",
+   "call": "salik_trip",
+   "args": {
+    "legs": [
+     {
+      "time": "2018-05-21T08:15",
+      "gates": [
+       "Al Barsha",
+       "Al Safa"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "aed": 8.0
+   },
+   "why": "The link between the two gates ended on 19 February 2017."
+  },
+  {
+   "id": "daily-cap-2012",
+   "call": "salik_trip",
+   "args": {
+    "legs": [
+     {
+      "time": "2012-05-21T07:15",
+      "gates": [
+       "Al Garhoud",
+       "Al Maktoum"
+      ]
+     },
+     {
+      "time": "2012-05-21T09:15",
+      "gates": [
+       "Al Garhoud",
+       "Al Maktoum"
+      ]
+     },
+     {
+      "time": "2012-05-21T12:15",
+      "gates": [
+       "Al Garhoud",
+       "Al Maktoum"
+      ]
+     },
+     {
+      "time": "2012-05-21T18:15",
+      "gates": [
+       "Al Garhoud",
+       "Al Maktoum"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "aed": 24.0
+   },
+   "why": "Eight crossings at AED 4 are AED 32, but until 14 July 2013 a vehicle paid at most AED 24 a day."
+  },
+  {
+   "id": "no-cap-2013",
+   "call": "salik_trip",
+   "args": {
+    "legs": [
+     {
+      "time": "2013-07-15T07:15",
+      "gates": [
+       "Al Garhoud",
+       "Al Maktoum"
+      ]
+     },
+     {
+      "time": "2013-07-15T09:15",
+      "gates": [
+       "Al Garhoud",
+       "Al Maktoum"
+      ]
+     },
+     {
+      "time": "2013-07-15T12:15",
+      "gates": [
+       "Al Garhoud",
+       "Al Maktoum"
+      ]
+     },
+     {
+      "time": "2013-07-15T18:15",
+      "gates": [
+       "Al Garhoud",
+       "Al Maktoum"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "aed": 32.0
+   },
+   "why": "The daily cap was removed on 15 July 2013."
+  },
+  {
+   "id": "commute-day",
+   "call": "salik_trip",
+   "args": {
+    "legs": [
+     {
+      "time": "2026-12-21T08:15",
+      "gates": [
+       "Al Barsha",
+       "Al Safa South",
+       "Al Safa North"
+      ]
+     },
+     {
+      "time": "2026-12-21T18:15",
+      "gates": [
+       "Al Safa North",
+       "Al Safa South",
+       "Al Barsha"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "aed": 24.0,
+    "vat": 1.2,
+    "total": 25.2
+   },
+   "why": "Each way: Al Barsha and one charge for the Al Safa pair, both at the peak rate of AED 6. Four tolls and 5% VAT."
+  },
+  {
+   "id": "gates-2008",
+   "call": "gates",
+   "args": {
+    "on": "2008-01-01"
+   },
+   "expect": {
+    "names": [
+     "Al Barsha",
+     "Al Garhoud"
+    ]
+   },
+   "why": "Only the two gates of 1 July 2007 existed."
+  },
+  {
+   "id": "gates-2014",
+   "call": "gates",
+   "args": {
+    "on": "2014-01-01"
+   },
+   "expect": {
+    "names": [
+     "Al Barsha",
+     "Al Garhoud",
+     "Al Maktoum",
+     "Al Safa North",
+     "Airport Tunnel",
+     "Al Mamzar North",
+     "Al Mamzar South"
+    ]
+   },
+   "why": "Seven gates after April 2013."
+  },
+  {
+   "id": "gates-today",
+   "call": "gates",
+   "args": {},
+   "expect": {
+    "names": [
+     "Al Barsha",
+     "Al Garhoud",
+     "Al Maktoum",
+     "Al Safa North",
+     "Airport Tunnel",
+     "Al Mamzar North",
+     "Al Mamzar South",
+     "Jebel Ali",
+     "Al Safa South",
+     "Business Bay Crossing"
+    ]
+   },
+   "why": "Ten gates since 24 November 2024, in order of opening."
+  },
+  {
+   "id": "ramadan-2025-03-01",
+   "call": "is_ramadan",
+   "args": {
+    "on": "2025-03-01"
+   },
+   "expect": {
+    "value": true
+   },
+   "why": "First day of Ramadan 2025."
+  },
+  {
+   "id": "ramadan-2025-03-30",
+   "call": "is_ramadan",
+   "args": {
+    "on": "2025-03-30"
+   },
+   "expect": {
+    "value": false
+   },
+   "why": "Eid al-Fitr 2025."
+  },
+  {
+   "id": "ramadan-2026-03-19",
+   "call": "is_ramadan",
+   "args": {
+    "on": "2026-03-19"
+   },
+   "expect": {
+    "value": true
+   },
+   "why": "30th and last day of Ramadan 2026."
+  },
+  {
+   "id": "ramadan-2026-03-20",
+   "call": "is_ramadan",
+   "args": {
+    "on": "2026-03-20"
+   },
+   "expect": {
+    "value": false
+   },
+   "why": "Eid al-Fitr 2026."
+  },
+  {
+   "id": "ramadan-2024-03-20",
+   "call": "is_ramadan",
+   "args": {
+    "on": "2024-03-20"
+   },
+   "expect": {
+    "value": null
+   },
+   "why": "No dates for 2024 are in the data."
+  },
+  {
+   "id": "ramadan-2027-02-10",
+   "call": "is_ramadan",
+   "args": {
+    "on": "2027-02-10"
+   },
+   "expect": {
+    "value": null
+   },
+   "why": "No dates for 2027 are in the data."
+  },
+  {
+   "id": "fee-a-1h",
+   "call": "parking_fee",
+   "args": {
+    "zone": "A",
+    "hours": 1
+   },
+   "expect": {
+    "aed": 4.0,
+    "vat": 0.2,
+    "total": 4.2
+   },
+   "why": "Category one street parking: AED 4 an hour, plus 5% VAT."
+  },
+  {
+   "id": "fee-ap-peak",
+   "call": "parking_fee",
+   "args": {
+    "zone": "AP",
+    "hours": 1,
+    "peak": true
+   },
+   "expect": {
+    "aed": 6.0,
+    "vat": 0.3,
+    "total": 6.3
+   },
+   "why": "Premium street parking at peak hours: AED 6 an hour."
+  },
+  {
+   "id": "fee-ap-off-peak",
+   "call": "parking_fee",
+   "args": {
+    "zone": "AP",
+    "hours": 1
+   },
+   "expect": {
+    "aed": 4.0
+   },
+   "why": "Outside peak hours a premium space costs what a standard one does."
+  },
+  {
+   "id": "fee-c-2h",
+   "call": "parking_fee",
+   "args": {
+    "zone": "C",
+    "hours": 2
+   },
+   "expect": {
+    "aed": 5.0,
+    "vat": 0.25,
+    "total": 5.25
+   },
+   "why": "Category two street parking, two hours outside peak hours: AED 5."
+  },
+  {
+   "id": "fee-d-day",
+   "call": "parking_fee",
+   "args": {
+    "zone": "D",
+    "hours": 24
+   },
+   "expect": {
+    "aed": 20.0,
+    "total": 21.0
+   },
+   "why": "Category two plots: AED 20 for 24 hours since April 2025 (AED 10 before)."
+  },
+  {
+   "id": "fee-ms",
+   "call": "parking_fee",
+   "args": {
+    "zone": "MS",
+    "hours": 1
+   },
+   "expect": {
+    "aed": 5.0,
+    "total": 5.25
+   },
+   "why": "Multi-storey car parks: AED 5 an hour."
+  },
+  {
+   "id": "fee-sign-code",
+   "call": "parking_fee",
+   "args": {
+    "zone": "365C",
+    "hours": 1
+   },
+   "expect": {
+    "aed": 2.0,
+    "total": 2.1
+   },
+   "why": "A code from a street sign is read by its letters: 365C is tariff C."
+  },
+  {
+   "id": "stay-a-morning",
+   "call": "parking_day",
+   "args": {
+    "zone": "A",
+    "arrive": "08:30",
+    "leave": "12:30",
+    "on": "2026-12-21"
+   },
+   "expect": {
+    "aed": 16.0,
+    "total": 16.8,
+    "paid_hours": 4,
+    "peak_hours": 2,
+    "over_max": false
+   },
+   "why": "Four hours in zone A cost AED 16 whether peak or not."
+  },
+  {
+   "id": "stay-c-mixed",
+   "call": "parking_day",
+   "args": {
+    "zone": "C",
+    "arrive": "08:30",
+    "leave": "12:30",
+    "on": "2026-12-21"
+   },
+   "expect": {
+    "aed": 14.0,
+    "total": 14.7,
+    "peak_hours": 2
+   },
+   "why": "Two hours that start in the peak (4 + 4), then the third and fourth hours at the off-peak steps (8 - 5 and 11 - 8)."
+  },
+  {
+   "id": "stay-c-off-peak",
+   "call": "parking_day",
+   "args": {
+    "zone": "C",
+    "arrive": "10:00",
+    "leave": "14:00",
+    "on": "2026-12-21"
+   },
+   "expect": {
+    "aed": 11.0,
+    "total": 11.55,
+    "peak_hours": 0
+   },
+   "why": "Four off-peak hours in zone C: AED 11."
+  },
+  {
+   "id": "stay-cp-evening-peak",
+   "call": "parking_day",
+   "args": {
+    "zone": "CP",
+    "arrive": "16:00",
+    "leave": "20:00",
+    "on": "2026-12-21"
+   },
+   "expect": {
+    "aed": 24.0,
+    "total": 25.2,
+    "peak_hours": 4
+   },
+   "why": "Four peak hours in a premium space: AED 24."
+  },
+  {
+   "id": "stay-c-all-day",
+   "call": "parking_day",
+   "args": {
+    "zone": "C",
+    "arrive": "08:30",
+    "leave": "18:00",
+    "on": "2026-12-21"
+   },
+   "expect": {
+    "aed": 33.0,
+    "total": 34.65,
+    "paid_hours": 10,
+    "peak_hours": 4,
+    "over_max": true
+   },
+   "why": "Ten hours on a street: three tickets in a row (14 + 11 + 8), flagged because the maximum stay on a street is four hours."
+  },
+  {
+   "id": "stay-d-all-day",
+   "call": "parking_day",
+   "args": {
+    "zone": "D",
+    "arrive": "08:30",
+    "leave": "18:00",
+    "on": "2026-12-21"
+   },
+   "expect": {
+    "aed": 20.0,
+    "total": 21.0,
+    "day_ticket": true,
+    "over_max": false
+   },
+   "why": "In a plot the 24-hour fee of AED 20 is cheaper than ten hours of tickets."
+  },
+  {
+   "id": "stay-d-five-hours",
+   "call": "parking_day",
+   "args": {
+    "zone": "D",
+    "arrive": "08:30",
+    "leave": "13:30",
+    "on": "2026-12-21"
+   },
+   "expect": {
+    "aed": 13.0,
+    "total": 13.65,
+    "day_ticket": false
+   },
+   "why": "Four hours (4 + 4 + 1 + 2 = 11) and one hour of a new ticket (2): AED 13, cheaper than the day fee."
+  },
+  {
+   "id": "stay-bp-all-day",
+   "call": "parking_day",
+   "args": {
+    "zone": "BP",
+    "arrive": "08:30",
+    "leave": "18:00",
+    "on": "2026-12-21"
+   },
+   "expect": {
+    "aed": 40.0,
+    "total": 42.0,
+    "day_ticket": true
+   },
+   "why": "Premium plot, category one: the 24-hour fee is AED 40."
+  },
+  {
+   "id": "stay-sunday",
+   "call": "parking_day",
+   "args": {
+    "zone": "C",
+    "arrive": "08:30",
+    "leave": "18:00",
+    "on": "2026-12-20"
+   },
+   "expect": {
+    "total": 0.0,
+    "paid_hours": 0
+   },
+   "why": "Sundays are free."
+  },
+  {
+   "id": "stay-holiday",
+   "call": "parking_day",
+   "args": {
+    "zone": "C",
+    "arrive": "08:30",
+    "leave": "18:00",
+    "on": "2026-12-02",
+    "holidays": [
+     "2026-12-02"
+    ]
+   },
+   "expect": {
+    "total": 0.0
+   },
+   "why": "Public holidays are free; the caller names them."
+  },
+  {
+   "id": "stay-ms-sunday",
+   "call": "parking_day",
+   "args": {
+    "zone": "MS",
+    "arrive": "08:30",
+    "leave": "10:30",
+    "on": "2026-12-20"
+   },
+   "expect": {
+    "aed": 10.0,
+    "total": 10.5
+   },
+   "why": "Multi-storey car parks charge every day: two hours at AED 5."
+  },
+  {
+   "id": "stay-ms-day",
+   "call": "parking_day",
+   "args": {
+    "zone": "MS",
+    "arrive": "08:30",
+    "leave": "18:00",
+    "on": "2026-12-21"
+   },
+   "expect": {
+    "aed": 40.0,
+    "total": 42.0,
+    "day_ticket": true
+   },
+   "why": "Ten hours at AED 5 would be AED 50; the 24-hour fee is AED 40."
+  },
+  {
+   "id": "stay-night",
+   "call": "parking_day",
+   "args": {
+    "zone": "A",
+    "arrive": "22:30",
+    "leave": "23:30",
+    "on": "2026-12-21"
+   },
+   "expect": {
+    "total": 0.0
+   },
+   "why": "Street parking is free after 10 pm."
+  },
+  {
+   "id": "stay-last-half-hour",
+   "call": "parking_day",
+   "args": {
+    "zone": "A",
+    "arrive": "21:30",
+    "leave": "23:30",
+    "on": "2026-12-21"
+   },
+   "expect": {
+    "aed": 2.0,
+    "total": 2.1,
+    "paid_hours": 0.5
+   },
+   "why": "Only 9:30 to 10 pm is paid: one half-hour ticket."
+  },
+  {
+   "id": "stay-half-hour-premium",
+   "call": "parking_day",
+   "args": {
+    "zone": "AP",
+    "arrive": "09:35",
+    "leave": "10:00",
+    "on": "2026-12-21"
+   },
+   "expect": {
+    "aed": 3.0,
+    "total": 3.15,
+    "peak_hours": 0.5
+   },
+   "why": "A half-hour ticket in a premium space at peak hours: AED 3."
+  },
+  {
+   "id": "stay-ramadan-day",
+   "call": "parking_day",
+   "args": {
+    "zone": "C",
+    "arrive": "08:30",
+    "leave": "18:00",
+    "on": "2026-03-02"
+   },
+   "expect": {
+    "aed": 35.0,
+    "total": 36.75,
+    "peak_hours": 6,
+    "ramadan": true
+   },
+   "why": "In Ramadan the afternoon peak is 1 to 5 pm: tickets of 14, 14 and 7."
+  },
+  {
+   "id": "stay-ramadan-evening",
+   "call": "parking_day",
+   "args": {
+    "zone": "A",
+    "arrive": "20:30",
+    "leave": "23:30",
+    "on": "2026-03-02"
+   },
+   "expect": {
+    "aed": 12.0,
+    "total": 12.6,
+    "paid_hours": 3
+   },
+   "why": "In Ramadan the evening is paid from 8 pm to midnight."
+  },
+  {
+   "id": "stay-normal-evening",
+   "call": "parking_day",
+   "args": {
+    "zone": "A",
+    "arrive": "20:30",
+    "leave": "23:30",
+    "on": "2026-12-21"
+   },
+   "expect": {
+    "aed": 8.0,
+    "total": 8.4,
+    "paid_hours": 2
+   },
+   "why": "Outside Ramadan only 8:30 to 10 pm is paid: two started hours."
+  },
+  {
+   "id": "month-2024-11",
+   "call": "commute_month",
+   "args": {
+    "month": "2024-11",
+    "out": {
+     "time": "08:15",
+     "gates": [
+      "Al Barsha",
+      "Al Safa North"
+     ]
+    },
+    "back": {
+     "time": "18:15",
+     "gates": [
+      "Al Safa North",
+      "Al Barsha"
+     ]
+    }
+   },
+   "expect": {
+    "days": 21,
+    "salik": 336.0,
+    "salik_vat": 0.0,
+    "total": 336.0,
+    "per_day": 16.0
+   },
+   "why": "21 working days, four tolls of AED 4 a day."
+  },
+  {
+   "id": "month-2025-11",
+   "call": "commute_month",
+   "args": {
+    "month": "2025-11",
+    "out": {
+     "time": "08:15",
+     "gates": [
+      "Al Barsha",
+      "Al Safa North"
+     ]
+    },
+    "back": {
+     "time": "18:15",
+     "gates": [
+      "Al Safa North",
+      "Al Barsha"
+     ]
+    }
+   },
+   "expect": {
+    "days": 20,
+    "salik": 480.0,
+    "salik_vat": 0.0,
+    "total": 480.0,
+    "per_day": 24.0
+   },
+   "why": "20 working days, four peak tolls of AED 6 a day."
+  },
+  {
+   "id": "month-2026-11",
+   "call": "commute_month",
+   "args": {
+    "month": "2026-11",
+    "out": {
+     "time": "08:15",
+     "gates": [
+      "Al Barsha",
+      "Al Safa North"
+     ]
+    },
+    "back": {
+     "time": "18:15",
+     "gates": [
+      "Al Safa North",
+      "Al Barsha"
+     ]
+    }
+   },
+   "expect": {
+    "days": 21,
+    "salik": 504.0,
+    "salik_vat": 25.2,
+    "total": 529.2,
+    "per_day": 25.2
+   },
+   "why": "21 working days, four peak tolls of AED 6 a day, plus 5% VAT."
+  },
+  {
+   "id": "month-with-parking",
+   "call": "commute_month",
+   "args": {
+    "month": "2026-11",
+    "out": {
+     "time": "08:15",
+     "gates": [
+      "Al Barsha",
+      "Al Safa North"
+     ]
+    },
+    "back": {
+     "time": "18:15",
+     "gates": [
+      "Al Safa North",
+      "Al Barsha"
+     ]
+    },
+    "parking": {
+     "zone": "C",
+     "arrive": "08:30",
+     "leave": "18:00"
+    }
+   },
+   "expect": {
+    "parking": 727.65,
+    "total": 1256.85,
+    "per_day": 59.85
+   },
+   "why": "As above plus AED 34.65 of street parking on each of 21 days."
+  },
+  {
+   "id": "month-with-permit",
+   "call": "commute_month",
+   "args": {
+    "month": "2026-11",
+    "out": {
+     "time": "08:15",
+     "gates": [
+      "Al Barsha",
+      "Al Safa North"
+     ]
+    },
+    "back": {
+     "time": "18:15",
+     "gates": [
+      "Al Safa North",
+      "Al Barsha"
+     ]
+    },
+    "parking": {
+     "monthly_aed": 525
+    }
+   },
+   "expect": {
+    "parking": 525.0,
+    "total": 1054.2
+   },
+   "why": "A monthly parking price is added once."
+  },
+  {
+   "id": "month-holidays-leave",
+   "call": "commute_month",
+   "args": {
+    "month": "2026-12",
+    "out": {
+     "time": "07:30",
+     "gates": [
+      "Jebel Ali"
+     ]
+    },
+    "back": {
+     "time": "17:30",
+     "gates": [
+      "Jebel Ali"
+     ]
+    },
+    "holidays": [
+     "2026-12-02",
+     "2026-12-03"
+    ],
+    "leave_days": 5
+   },
+   "expect": {
+    "days": 16,
+    "salik": 192.0,
+    "salik_vat": 9.6,
+    "total": 201.6,
+    "per_day": 12.6
+   },
+   "why": "23 weekdays in December 2026, less two holidays and five days of leave; two peak tolls a day."
+  }
+ ]
+}
