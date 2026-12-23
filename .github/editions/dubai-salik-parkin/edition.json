@@ -1,0 +1,88 @@
+{
+  "name": "dubai-salik-parkin",
+  "github": "taza-ae/dubai-salik-parkin",
+  "doi": "",
+  "title": "Dubai Salik Tolls and Public Parking",
+  "subtitle": "Toll gates, tariffs by hour since 2007, parking fees and fines, each sourced",
+  "pretty_name": "Dubai road tolls (Salik) and public parking (Parkin)",
+  "licence": {
+    "hf": {
+      "license": "cc-by-4.0"
+    },
+    "kaggle": "CC-BY-4.0",
+    "kaggle_fallback": "other"
+  },
+  "files": [
+    "data/salik_gates.csv",
+    "data/salik_history.csv",
+    "data/salik_violations.csv",
+    "data/salik_fees.csv",
+    "data/parkin_zones.csv",
+    "data/parkin_tariffs.csv",
+    "data/parkin_special_zones.csv",
+    "data/parkin_tariff_history.csv",
+    "data/parkin_history.csv",
+    "data/parkin_fines.csv",
+    "data/parkin_subscriptions.csv",
+    "data/ramadan.csv",
+    "data/salik_tariffs.json",
+    "data/parkin_rules.json",
+    "data.json",
+    "DATA-DICTIONARY.md",
+    "SOURCES.md",
+    "FACTS.md",
+    "LICENSE-DATA.md",
+    "NOTICE",
+    "CHANGELOG.md",
+    "CITATION.cff",
+    "llms.txt"
+  ],
+  "hf_images": [
+    "figures/commute-month-light.svg",
+    "figures/day-prices-light.svg"
+  ],
+  "cover": ".github/social-preview.png",
+  "hf_tags": [
+    "dubai",
+    "uae",
+    "salik",
+    "toll",
+    "parking",
+    "congestion-pricing",
+    "transport",
+    "tabular"
+  ],
+  "hf_size": "n<1K",
+  "hf_configs": [
+    {
+      "config_name": "parking_fees",
+      "data_files": "data/parkin_tariffs.csv",
+      "default": true
+    },
+    {
+      "config_name": "toll_gates",
+      "data_files": "data/salik_gates.csv"
+    },
+    {
+      "config_name": "toll_history",
+      "data_files": "data/salik_history.csv"
+    },
+    {
+      "config_name": "parking_fines",
+      "data_files": "data/parkin_fines.csv"
+    }
+  ],
+  "kaggle_keywords": [
+    "transportation",
+    "cities and urban areas",
+    "government",
+    "tabular"
+  ],
+  "notebook_title": "Dubai tolls and parking: starter",
+  "credit_line": "Source: Taza (https://taza.ae), dubai-salik-parkin",
+  "notebook_tags": [
+    "beginner",
+    "pandas",
+    "transportation"
+  ]
+}

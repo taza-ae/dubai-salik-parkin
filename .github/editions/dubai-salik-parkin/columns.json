@@ -1,0 +1,172 @@
+{
+ "salik_gates.csv": {
+  "description": "The ten Salik toll gates (10 rows)",
+  "columns": {
+   "gate": "Name of the gate, as the operator writes it",
+   "also": "Other names in use, separated by |; the library accepts them",
+   "road": "Road the gate stands on",
+   "opened": "First day of tolling (YYYY-MM-DD)",
+   "opened_source": "Source of the opening date",
+   "sources": "Ids of the sources, separated by spaces; see SOURCES.md",
+   "note": "What to know about this record"
+  }
+ },
+ "salik_history.csv": {
+  "description": "What changed in the toll system (19 rows)",
+  "columns": {
+   "date": "Date of the event (YYYY-MM-DD); see precision",
+   "precision": "day, month or year: how exact the date is",
+   "event": "What happened, in our words",
+   "sources": "Ids of the sources, separated by spaces; see SOURCES.md",
+   "note": "What to know about this record"
+  }
+ },
+ "salik_violations.csv": {
+  "description": "Toll fines (6 rows)",
+  "columns": {
+   "id": "Stable id of the record",
+   "violation": "What the fine is for, in our words",
+   "amount_aed": "Fine in dirhams",
+   "grace": "Time to put it right before the fine",
+   "limit": "How often it can be issued",
+   "vat": "Whether VAT is added",
+   "sources": "Ids of the sources, separated by spaces; see SOURCES.md",
+   "note": "What to know about this record"
+  }
+ },
+ "salik_fees.csv": {
+  "description": "The Salik tag and its fees (3 rows)",
+  "columns": {
+   "id": "Stable id of the record",
+   "fee": "What is paid for",
+   "amount_aed": "Amount in dirhams",
+   "vat_included": "Whether the amount includes 5% VAT",
+   "sources": "Ids of the sources, separated by spaces; see SOURCES.md",
+   "note": "What to know about this record"
+  }
+ },
+ "parkin_zones.csv": {
+  "description": "The nine standard parking zone types (9 rows)",
+  "columns": {
+   "zone": "Letters on the parking sign",
+   "category": "Fee category: 1 is the dearer one; empty for multi-storey car parks",
+   "kind": "on-street, off-street (plots) or multi-storey",
+   "premium": "yes when peak-hour fees are higher",
+   "always": "yes when fees are due every day",
+   "description": "What the zone is",
+   "sources": "Ids of the sources, separated by spaces; see SOURCES.md",
+   "note": "What to know about this record"
+  }
+ },
+ "parkin_tariffs.csv": {
+  "description": "Parking fee for every ticket length (42 rows)",
+  "columns": {
+   "zone": "Letters on the parking sign",
+   "hours": "Length of the ticket in hours",
+   "off_peak_aed": "Fee outside peak hours, AED before 5% VAT",
+   "peak_aed": "Fee at peak hours, AED before 5% VAT",
+   "sources": "Ids of the sources, separated by spaces; see SOURCES.md"
+  }
+ },
+ "parkin_special_zones.csv": {
+  "description": "The other zone letters on signs, whose fares stand only on the operator's page (19 rows)",
+  "columns": {
+   "zone": "Letters on the sign",
+   "place": "Kind of place the zone is for",
+   "url": "Operator's page with the fares",
+   "sources": "Ids of the sources, separated by spaces; see SOURCES.md",
+   "note": "What to know about this record"
+  }
+ },
+ "parkin_tariff_history.csv": {
+  "description": "The fee schedules of 2016, 2020 and 2025 (106 rows)",
+  "columns": {
+   "schedule": "Resolution that set the fees",
+   "issued": "Date of issue",
+   "from": "First day in force, where it was found",
+   "to": "Last day in force",
+   "category": "Fee category",
+   "kind": "on-street, off-street or multi-storey",
+   "rate": "all hours, off-peak or peak",
+   "hours": "Length of the ticket in hours",
+   "fee_aed": "Fee in AED before VAT",
+   "sources": "Ids of the sources, separated by spaces; see SOURCES.md",
+   "note": "What to know about this record"
+  }
+ },
+ "parkin_history.csv": {
+  "description": "What changed in public parking (12 rows)",
+  "columns": {
+   "date": "Date of the event (YYYY-MM-DD); see precision",
+   "precision": "day, month or year: how exact the date is",
+   "event": "What happened, in our words",
+   "sources": "Ids of the sources, separated by spaces; see SOURCES.md",
+   "note": "What to know about this record"
+  }
+ },
+ "parkin_fines.csv": {
+  "description": "Parking fines (26 rows)",
+  "columns": {
+   "id": "Stable id of the record",
+   "group": "Car parks the fine applies to",
+   "fine": "What the fine is for, in our words",
+   "amount_aed": "Fine in dirhams",
+   "sources": "Ids of the sources, separated by spaces; see SOURCES.md",
+   "note": "What to know about this record"
+  }
+ },
+ "parkin_subscriptions.csv": {
+  "description": "Season permits (16 rows)",
+  "columns": {
+   "id": "Stable id of the record",
+   "permit": "What the permit covers",
+   "months": "Length in months",
+   "amount_aed": "Price in AED before 5% VAT",
+   "sources": "Ids of the sources, separated by spaces; see SOURCES.md",
+   "note": "What to know about this record"
+  }
+ },
+ "ramadan.csv": {
+  "description": "Ramadan as announced in the UAE (2 rows)",
+  "columns": {
+   "start": "First day of fasting",
+   "end": "Last day of fasting",
+   "hijri_year": "Year of the Islamic calendar",
+   "sources": "Ids of the sources, separated by spaces; see SOURCES.md",
+   "note": "What to know about this record"
+  }
+ },
+ "DATA-DICTIONARY.md": {
+  "description": "Every column explained"
+ },
+ "SOURCES.md": {
+  "description": "Every source with its date, the date it was read and its reuse terms"
+ },
+ "FACTS.md": {
+  "description": "Facts to quote, each with its source"
+ },
+ "CHANGELOG.md": {
+  "description": "Changes by release"
+ },
+ "CITATION.cff": {
+  "description": "How to cite"
+ },
+ "llms.txt": {
+  "description": "Short summary for AI assistants"
+ },
+ "NOTICE": {
+  "description": "Source and credit notice"
+ },
+ "LICENSE-DATA.md": {
+  "description": "Licence for data and text (CC BY 4.0)"
+ },
+ "salik_tariffs.json": {
+  "description": "Toll tariffs since 2007 by hour, day and season"
+ },
+ "parkin_rules.json": {
+  "description": "Paid hours, peak hours and free days"
+ },
+ "data.json": {
+  "description": "All tables in one file"
+ }
+}
