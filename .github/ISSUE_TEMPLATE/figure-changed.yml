@@ -1,0 +1,31 @@
+name: A toll, fee, fine or date changed or looks wrong
+description: A figure that differs from the official source, a source page that moved, or a rule that is missing.
+title: "[figure] "
+labels: ["figure"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Please link the law, resolution or official page that shows the figure: we add nothing without one.
+        Do not post plate numbers, account numbers or other personal details here; issues are public.
+  - type: input
+    id: record
+    attributes:
+      label: File and record
+      description: For example "data/salik_tariffs.json, period variable-vat" or "data/parkin_tariffs.csv, zone C, 2 hours".
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: Link to the law, resolution, operator page or official news item, and the date you read it.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it says now
+      description: The figure as the source states it, and the day it applies from if the source says so.
+    validations:
+      required: true

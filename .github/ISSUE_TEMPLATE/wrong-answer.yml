@@ -1,0 +1,24 @@
+name: The library or the calculator gives a wrong answer
+description: A toll, a parking fee or a month's total that does not match what you were charged or what the rules say.
+title: "[answer] "
+labels: ["answer"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please give the call or the calculator address (the part after # holds the settings) and the answer you expected.
+        Do not post plate numbers, account numbers or statements with personal details; issues are public.
+  - type: textarea
+    id: call
+    attributes:
+      label: What you asked
+      description: The function call with its arguments, or the calculator address.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and why
+      description: The amount, and the rule or official page it follows from.
+    validations:
+      required: true
