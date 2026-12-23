@@ -1,0 +1,13 @@
+date,precision,event,sources,note
+1995-01-01,year,"Paid public parking begins, run by Dubai Municipality",parkin_news_2025_03_26 ecr_5_2016,The 2016 resolution repealed Local Order No. (92) of 1995.
+2005-01-01,year,Public parking moves to the Roads and Transport Authority,parkin_news_2025_03_26,
+2016-03-07,day,"Resolution No. (5) of 2016: two categories of car park, the first with higher fees (about 30,000 of 130,000 paid spaces); season permits for three, six and twelve months",ecr_5_2016 wam_2016_03_11,In force 60 days after publication in the Official Gazette; the day of publication was not found.
+2020-08-16,day,Resolution No. (27) of 2020: one-month season permits; a 24-hour fee of AED 40 in multi-storey car parks,ecr_27_2020,In force on publication.
+2022-03-14,day,Resolution No. (18) of 2022: the free day moves from Friday to Sunday,ecr_18_2022 protocol_2022_03_28,Announced on 28 March 2022; in force on publication.
+2023-12-29,day,"Law No. (30) of 2023 establishes Parkin Company, which takes over public parking from the RTA under a concession",law_30_2023,
+2025-02-17,day,Event tariff of AED 25 an hour in car parks beside the exhibition centre on the days of large events,parkin_variable_tariff parkin_news_2025_03_26,
+2025-04-01,day,Resolution No. (46) of 2025 in force: peak-hour fees and premium car parks,ecr_46_2025,Issued on 4 July 2025 with effect from 1 April 2025.
+2025-04-04,day,"The variable tariff is applied: peak hours 8 to 10 am and 4 to 8 pm, AED 6 an hour in premium spaces and AED 4 in others before VAT; about 40% of public spaces are premium",parkin_news_2025_03_26 parkin_variable_tariff,
+2025-06-30,day,"The operator reports a weighted average hourly tariff of AED 3.04 for the second quarter of 2025, against AED 2.01 a year earlier",parkin_results_q2_2025,
+2025-08-01,month,Paid zones around mosques (M and MP) begin to roll out,parkin_news_mosques_2025,
+2026-05-18,day,"Administrative Resolution No. (363) of 2026 sets peak hours, Ramadan hours, the tests for a premium location and the list of events",ar_363_2026,In force on publication.

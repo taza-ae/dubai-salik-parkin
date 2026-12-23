@@ -1,0 +1,10 @@
+zone,category,kind,premium,always,description,sources,note
+A,1,on-street,no,no,"Street parking, category one",ecr_46_2025 parkin_zones_page,The letter is matched to the fee schedule by its fares: those on the operator's page equal the schedule plus 5% VAT.
+AP,1,on-street,yes,no,"Street parking, category one, premium",ecr_46_2025 parkin_zones_page,The letter is matched to the fee schedule by its fares: those on the operator's page equal the schedule plus 5% VAT.
+B,1,off-street,no,no,"Parking plots, category one",ecr_46_2025 parkin_zones_page,The letter is matched to the fee schedule by its fares: those on the operator's page equal the schedule plus 5% VAT.
+BP,1,off-street,yes,no,"Parking plots, category one, premium",ecr_46_2025 parkin_zones_page,The letter is matched to the fee schedule by its fares: those on the operator's page equal the schedule plus 5% VAT.
+C,2,on-street,no,no,"Street parking, category two",ecr_46_2025 parkin_zones_page,The letter is matched to the fee schedule by its fares: those on the operator's page equal the schedule plus 5% VAT.
+CP,2,on-street,yes,no,"Street parking, category two, premium",ecr_46_2025 parkin_zones_page,The letter is matched to the fee schedule by its fares: those on the operator's page equal the schedule plus 5% VAT.
+D,2,off-street,no,no,"Parking plots, category two",ecr_46_2025 parkin_zones_page,The letter is matched to the fee schedule by its fares: those on the operator's page equal the schedule plus 5% VAT.
+DP,2,off-street,yes,no,"Parking plots, category two, premium",ecr_46_2025 parkin_zones_page,The letter is matched to the fee schedule by its fares: those on the operator's page equal the schedule plus 5% VAT.
+MS,,multi-storey,no,yes,Multi-storey car parks,ecr_46_2025 ecr_18_2022 parkin_zones_page,MS is our own label: multi-storey car parks carry no zone letter. Charged every hour of every day.
