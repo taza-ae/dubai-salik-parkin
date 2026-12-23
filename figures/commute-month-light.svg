@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 262" role="img" aria-label="Bar chart. The same commute through two gates each way cost AED 336 in November 2024, 480 in November 2025 and 529.20 in November 2026." font-family="-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
+<text x="0" y="22" fill="#0B2233" font-size="18" text-anchor="start" font-weight="700">The same drive, one month of working days</text>
+<text x="0" y="44" fill="#5A6875" font-size="14" text-anchor="start" font-weight="400">Two gates each way at peak hours, tolls only, AED</text>
+<text x="0" y="89" fill="#0B2233" font-size="15" text-anchor="start" font-weight="600">Nov 2024</text>
+<text x="0" y="107" fill="#5A6875" font-size="13" text-anchor="start" font-weight="400">21 days</text>
+<rect x="90" y="72" width="298.4" height="38" rx="4" fill="#8FC9D9"/>
+<text x="102" y="96" fill="#0B2233" font-size="14" text-anchor="start" font-weight="600">AED 4 at any hour</text>
+<text x="398.413" y="97" fill="#0B2233" font-size="18" text-anchor="start" font-weight="700">336</text>
+<text x="0" y="151" fill="#0B2233" font-size="15" text-anchor="start" font-weight="600">Nov 2025</text>
+<text x="0" y="169" fill="#5A6875" font-size="13" text-anchor="start" font-weight="400">20 days</text>
+<rect x="90" y="134" width="426.3" height="38" rx="4" fill="#E2552D"/>
+<text x="102" y="158" fill="#FFFFFF" font-size="14" text-anchor="start" font-weight="600">AED 6 at peak hours</text>
+<text x="526.304" y="159" fill="#0B2233" font-size="18" text-anchor="start" font-weight="700">480</text>
+<text x="0" y="213" fill="#0B2233" font-size="15" text-anchor="start" font-weight="600">Nov 2026</text>
+<text x="0" y="231" fill="#5A6875" font-size="13" text-anchor="start" font-weight="400">21 days</text>
+<rect x="90" y="196" width="447.6" height="38" rx="4" fill="#E2552D"/>
+<rect x="539.6" y="196" width="22.4" height="38" rx="3" fill="#0E5C8A"/>
+<text x="102" y="220" fill="#FFFFFF" font-size="14" text-anchor="start" font-weight="600">AED 6 at peak hours + 5% VAT</text>
+<text x="570" y="221" fill="#0B2233" font-size="18" text-anchor="start" font-weight="700">529.20</text>
+</svg>
