@@ -1,0 +1,20 @@
+date,precision,event,sources,note
+2006-10-16,day,Law No. (22) of 2006 on the traffic toll is issued,law_22_2006,In force from 1 July 2007.
+2007-07-01,day,"Tolling starts at Al Garhoud Bridge and Al Barsha: AED 4 a crossing, at most AED 24 a day per vehicle",rta_2007_06_03 salik_2007_07_02 ar_311_2007,
+2008-09-09,day,Al Safa and Al Maktoum Bridge gates start; Al Safa and Al Barsha are charged once in one journey,salik_2008_05_27,Day taken from the advance announcement.
+2008-12-02,day,Taxis are exempted from the toll,salik_2008_11_23,
+2009-04-20,day,"Fines of AED 100, 200 and 400 by day for crossing without a tag; grace periods of ten and five working days",ar_210_2009,
+2010-07-15,day,Executive Council Resolution No. (19) of 2010 restates the AED 4 toll and the fines,ecr_19_2010,The portal's listing shows 15 June 2010; the text of the resolution says 15 July 2010.
+2013-01-15,day,"Taxi passengers pay the toll, added by the meter",salik_2013_01_16,
+2013-04-15,day,"Al Mamzar North, Al Mamzar South and Airport Tunnel gates start; the two Al Mamzar gates are charged once",salik_2013_02_18,
+2013-07-15,day,The AED 24 daily cap is removed,salik_2013_06_30,
+2014-09-08,day,Law No. (13) of 2014: unused balance lapses after five years without use,law_13_2014,
+2017-02-19,day,Al Safa and Al Barsha are charged separately,salik_2017_02,
+2017-04-27,day,Al Maktoum Bridge is free from 10 pm on Thursday to 6 am on Saturday,salik_2017_04,
+2018-10-24,day,Jebel Ali gate starts,salik_2018_10,
+2019-07-03,day,A new implementing bylaw replaces the one of 2007,ar_361_2019,"Issued on 30 May 2019, in force on publication; the day is read from the header of the gazette copy."
+2022-06-10,day,"Law No. (12) of 2022 establishes Salik Company PJSC, which runs the toll system under a 49-year concession from 1 July 2022",law_12_2022 salik_ar_2025,
+2024-11-24,day,Business Bay Crossing and Al Safa South gates start: ten gates in all,salik_ar_2025,
+2025-01-31,day,"Variable pricing: AED 6 at peak hours, AED 4 at other paid hours, free from 1 am to 6 am; the first rise since 2007. Al Maktoum Bridge loses its own free hours",ecr_1_2025 salik_news_variable_2025 salik_ar_2025,
+2025-03-01,day,First Ramadan with its own toll timetable,salik_news_variable_2025 wam_ramadan_2025,
+2026-06-01,day,5% VAT is added to tolls and tag activation fees,salik_news_vat_2026,

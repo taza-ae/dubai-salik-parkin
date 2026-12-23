@@ -1,0 +1,4 @@
+id,fee,amount_aed,vat_included,sources,note
+tag,Salik tag (activation fee),52.5,yes,ecr_1_2025 salik_news_vat_2026 salik_faq,AED 50 in the fee schedule plus 5% VAT since 1 June 2026. Owners of electric vehicles get the tag free; they pay tolls like everyone else.
+tag_first_balance,Prepaid toll balance loaded with a new tag,50,not applicable,salik_faq,Not a fee: it is the first top-up. A new tag therefore costs AED 102.50 at the counter.
+tag_delivery,Delivery of a tag bought online,20,yes,salik_faq,

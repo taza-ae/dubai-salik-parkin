@@ -1,0 +1,422 @@
+{
+ "periods": [
+  {
+   "id": "flat_2007",
+   "label": "AED 4 at every gate, at any hour",
+   "from": "2007-07-01",
+   "to": "2025-01-30",
+   "type": "flat",
+   "toll": 4,
+   "schedule": null,
+   "vat": 0,
+   "sources": [
+    "law_22_2006",
+    "salik_2007_07_02",
+    "ecr_19_2010"
+   ],
+   "note": "The toll was set by Executive Council Resolution No. (17) of 2006 and restated by Resolution No. (19) of 2010."
+  },
+  {
+   "id": "variable_2025",
+   "label": "AED 6 at peak hours, AED 4 at other paid hours, free at night",
+   "from": "2025-01-31",
+   "to": "2026-05-31",
+   "type": "variable",
+   "toll": null,
+   "schedule": "from_2025",
+   "vat": 0,
+   "sources": [
+    "ecr_1_2025",
+    "salik_news_variable_2025"
+   ],
+   "note": ""
+  },
+  {
+   "id": "variable_vat_2026",
+   "label": "The same timetable with 5% VAT added to every toll",
+   "from": "2026-06-01",
+   "to": null,
+   "type": "variable",
+   "toll": null,
+   "schedule": "from_2025",
+   "vat": 0.05,
+   "sources": [
+    "salik_news_vat_2026",
+    "salik_variable_rates",
+    "salik_faq"
+   ],
+   "note": "VAT is charged on each crossing, on top of the toll; it is not charged on top-ups or on violations."
+  }
+ ],
+ "schedules": {
+  "from_2025": {
+   "sources": [
+    "ecr_1_2025",
+    "salik_variable_rates",
+    "salik_news_variable_2025"
+   ],
+   "note": "The resolution sets AED 6 in peak hours, AED 4 outside them and AED 4 all day on Sundays, and no toll from 1 am to 6 am; the hours themselves are set by the RTA and shown on Salik's page. On public holidays and event days the Monday to Saturday rates apply even on a Sunday.",
+   "normal": {
+    "mon_sat": [
+     [
+      "00:00",
+      "01:00",
+      "low_peak",
+      4
+     ],
+     [
+      "01:00",
+      "06:00",
+      "off_peak",
+      0
+     ],
+     [
+      "06:00",
+      "10:00",
+      "peak",
+      6
+     ],
+     [
+      "10:00",
+      "16:00",
+      "low_peak",
+      4
+     ],
+     [
+      "16:00",
+      "20:00",
+      "peak",
+      6
+     ],
+     [
+      "20:00",
+      "24:00",
+      "low_peak",
+      4
+     ]
+    ],
+    "sunday": [
+     [
+      "00:00",
+      "01:00",
+      "low_peak",
+      4
+     ],
+     [
+      "01:00",
+      "06:00",
+      "off_peak",
+      0
+     ],
+     [
+      "06:00",
+      "10:00",
+      "peak",
+      4
+     ],
+     [
+      "10:00",
+      "16:00",
+      "low_peak",
+      4
+     ],
+     [
+      "16:00",
+      "20:00",
+      "peak",
+      4
+     ],
+     [
+      "20:00",
+      "24:00",
+      "low_peak",
+      4
+     ]
+    ]
+   },
+   "ramadan": {
+    "mon_sat": [
+     [
+      "00:00",
+      "02:00",
+      "low_peak",
+      4
+     ],
+     [
+      "02:00",
+      "07:00",
+      "off_peak",
+      0
+     ],
+     [
+      "07:00",
+      "09:00",
+      "low_peak",
+      4
+     ],
+     [
+      "09:00",
+      "17:00",
+      "peak",
+      6
+     ],
+     [
+      "17:00",
+      "24:00",
+      "low_peak",
+      4
+     ]
+    ],
+    "sunday": [
+     [
+      "00:00",
+      "02:00",
+      "low_peak",
+      4
+     ],
+     [
+      "02:00",
+      "07:00",
+      "off_peak",
+      0
+     ],
+     [
+      "07:00",
+      "09:00",
+      "low_peak",
+      4
+     ],
+     [
+      "09:00",
+      "17:00",
+      "peak",
+      4
+     ],
+     [
+      "17:00",
+      "24:00",
+      "low_peak",
+      4
+     ]
+    ]
+   }
+  }
+ },
+ "pairs": [
+  {
+   "id": "barsha_safa",
+   "gates": [
+    "Al Barsha",
+    "Al Safa North"
+   ],
+   "from": "2008-09-09",
+   "to": "2017-02-18",
+   "window_minutes": 60,
+   "sources": [
+    "salik_2008_05_27",
+    "salik_faq_2012",
+    "salik_2017_02"
+   ],
+   "note": "Charged once when both gates were passed within an hour without leaving the highway between them."
+  },
+  {
+   "id": "mamzar",
+   "gates": [
+    "Al Mamzar North",
+    "Al Mamzar South"
+   ],
+   "from": "2013-04-15",
+   "to": null,
+   "window_minutes": 60,
+   "sources": [
+    "salik_2013_02_18",
+    "salik_gates_2021_04",
+    "salik_faq"
+   ],
+   "note": "Charged once when both gates are passed in one direction within an hour; the toll is that of the first gate."
+  },
+  {
+   "id": "safa",
+   "gates": [
+    "Al Safa North",
+    "Al Safa South"
+   ],
+   "from": "2024-11-24",
+   "to": null,
+   "window_minutes": 60,
+   "sources": [
+    "salik_ar_2025",
+    "salik_faq"
+   ],
+   "note": "Charged once when both gates are passed in one direction within an hour; the toll is that of the first gate."
+  }
+ ],
+ "daily_caps": [
+  {
+   "id": "cap_24",
+   "aed": 24,
+   "from": "2007-07-01",
+   "to": "2013-07-14",
+   "sources": [
+    "ar_311_2007",
+    "salik_faq_2012",
+    "salik_2013_06_30"
+   ],
+   "note": "At most AED 24 a day per vehicle. Taxis were outside the cap."
+  }
+ ],
+ "free_windows": [
+  {
+   "id": "maktoum_nights_2008",
+   "gate": "Al Maktoum",
+   "from": "2008-09-09",
+   "to": "2017-04-26",
+   "weekly": [
+    [
+     "sat",
+     "22:00",
+     "sun",
+     "06:00"
+    ],
+    [
+     "sun",
+     "22:00",
+     "mon",
+     "06:00"
+    ],
+    [
+     "mon",
+     "22:00",
+     "tue",
+     "06:00"
+    ],
+    [
+     "tue",
+     "22:00",
+     "wed",
+     "06:00"
+    ],
+    [
+     "wed",
+     "22:00",
+     "thu",
+     "06:00"
+    ],
+    [
+     "fri",
+     "22:00",
+     "sat",
+     "06:00"
+    ],
+    [
+     "thu",
+     "22:00",
+     "fri",
+     "09:00"
+    ]
+   ],
+   "sources": [
+    "salik_faq_2012"
+   ],
+   "note": "Free while the Floating Bridge was closed: 10 pm to 6 am, and until 9 am on Fridays. The hours are those shown in December 2012; no official page read says from which day they applied, so the gate's opening day is used."
+  },
+  {
+   "id": "maktoum_weekend_2017",
+   "gate": "Al Maktoum",
+   "from": "2017-04-27",
+   "to": "2021-12-31",
+   "weekly": [
+    [
+     "sat",
+     "22:00",
+     "sun",
+     "06:00"
+    ],
+    [
+     "sun",
+     "22:00",
+     "mon",
+     "06:00"
+    ],
+    [
+     "mon",
+     "22:00",
+     "tue",
+     "06:00"
+    ],
+    [
+     "tue",
+     "22:00",
+     "wed",
+     "06:00"
+    ],
+    [
+     "wed",
+     "22:00",
+     "thu",
+     "06:00"
+    ],
+    [
+     "thu",
+     "22:00",
+     "sat",
+     "06:00"
+    ]
+   ],
+   "sources": [
+    "salik_2017_04",
+    "salik_gates_2021_12"
+   ],
+   "note": "Free every night from 10 pm to 6 am and from 10 pm on Thursday to 6 am on Saturday. The last day is our reading: the page still showed these hours on 24 December 2021 and the next ones by 15 April 2022; the UAE weekend moved on 1 January 2022."
+  },
+  {
+   "id": "maktoum_weekend_2022",
+   "gate": "Al Maktoum",
+   "from": "2022-01-01",
+   "to": "2025-01-30",
+   "weekly": [
+    [
+     "mon",
+     "22:00",
+     "tue",
+     "06:00"
+    ],
+    [
+     "tue",
+     "22:00",
+     "wed",
+     "06:00"
+    ],
+    [
+     "wed",
+     "22:00",
+     "thu",
+     "06:00"
+    ],
+    [
+     "thu",
+     "22:00",
+     "fri",
+     "06:00"
+    ],
+    [
+     "fri",
+     "22:00",
+     "sat",
+     "06:00"
+    ],
+    [
+     "sat",
+     "22:00",
+     "mon",
+     "06:00"
+    ]
+   ],
+   "sources": [
+    "salik_gates_2022_04",
+    "salik_faq"
+   ],
+   "note": "Free every night from 10 pm to 6 am and from 10 pm on Saturday to 6 am on Monday. The first day is our reading (see the row before). The window ended when variable pricing began."
+  }
+ ]
+}

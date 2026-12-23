@@ -1,0 +1,7 @@
+id,violation,amount_aed,grace,limit,vat,sources,note
+insufficient_funds,Crossing a gate without enough balance and not topping up in time,50,5 working days from the trip,one violation per vehicle per day,no,ecr_19_2010 ar_361_2019 salik_faq,Charged for each day on which trips were made with the balance still short. The bylaw says five days; Salik's page says five working days.
+unregistered_plate_1,Crossing without a registered tag: first day after the grace period,100,10 working days from the first trip,one violation per vehicle per day,no,ecr_19_2010 ar_361_2019 salik_faq,The bylaw says ten days; Salik's page says ten working days.
+unregistered_plate_2,Crossing without a registered tag: second day,200,10 working days from the first trip,one violation per vehicle per day,no,ecr_19_2010 salik_faq,
+unregistered_plate_3,Crossing without a registered tag: each later day,400,10 working days from the first trip,one violation per vehicle per day,no,ecr_19_2010 salik_faq,
+tag_tampering,Tampering with a tag by manipulation or fraud,10000,,,no,ecr_19_2010 salik_faq,
+damage,"Damaging a toll gate, a recharge machine or another asset of the operator",10000,,,no,ecr_19_2010 salik_faq,
