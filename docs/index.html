@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B2A3F">
+<title>What a Dubai commute costs: Salik tolls and public parking, month by month</title>
+<meta name="description" content="Pick your toll gates, your hours and where you park: the page adds up Salik tolls, VAT and public parking for any month, with the official tariff behind each figure. Runs in your browser and sends nothing.">
+<link rel="canonical" href="https://taza-ae.github.io/dubai-salik-parkin/">
+<meta property="og:title" content="What a Dubai commute costs: Salik and parking">
+<meta property="og:description" content="Salik tolls, VAT and public parking for any month, from the official tariffs.">
+<meta property="og:image" content="https://taza-ae.github.io/dubai-salik-parkin/social.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--bg:#F7F6F2;--card:#FFFFFF;--ink:#0B2233;--soft:#5A6875;--line:#E1DDD3;--field:#FFFFFF;--field-line:#C9C4B8;--sea:#0B2A3F;--sea-2:#12405C;--on-sea:#FFFFFF;--on-sea-soft:#B9CCD8;--accent:#E2552D;--accent-ink:#FFFFFF;--mint:#3FBFA3;--link:#0E5C8A;--warn:#A2440B;--bar:#D6D2C7}
+@media (prefers-color-scheme:dark){:root{--bg:#061826;--card:#0C2536;--ink:#EAF1F5;--soft:#9DB1BF;--line:#1B3A50;--field:#0A1F2E;--field-line:#2B4C63;--sea:#0F3147;--sea-2:#164560;--on-sea:#FFFFFF;--on-sea-soft:#B9CCD8;--accent:#F0693F;--accent-ink:#1A0B05;--mint:#5AD6BA;--link:#7CC4EE;--warn:#F2A46F;--bar:#2B4C63}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{background:linear-gradient(160deg,var(--sea) 0%,var(--sea-2) 100%);color:var(--on-sea);padding:26px 16px 0;overflow:hidden}
+header .in,main,footer{max-width:760px;margin:0 auto}
+.brand{display:inline-block;font-weight:800;letter-spacing:-.02em;font-size:1.05rem;color:var(--on-sea);text-decoration:none;margin-bottom:14px}
+.brand i{font-style:normal;color:var(--accent)}
+h1{font-size:1.7rem;line-height:1.15;margin:0 0 8px;letter-spacing:-.02em;font-weight:800}
+header p{margin:0;color:var(--on-sea-soft);font-size:.97rem;max-width:34em}
+.lane{height:26px;margin:20px -16px 0;background:#081F2F;position:relative}
+.lane:before{content:"";position:absolute;left:0;right:0;top:11px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 26px,transparent 26px 54px);opacity:.85}
+.lane:after{content:"";position:absolute;top:0;bottom:0;left:62%;width:8px;background:var(--accent);border-radius:2px;box-shadow:0 0 18px var(--accent)}
+main{padding:10px 12px 30px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px 14px;margin:12px 0}
+h2{font-size:1.04rem;margin:0 0 12px;letter-spacing:-.01em}
+h2 small{font-weight:400;color:var(--soft);font-size:.84rem;margin-left:4px}
+label{display:block;font-size:.84rem;color:var(--soft);margin-bottom:5px}
+input[type=time],input[type=month],input[type=number],select{width:100%;font:inherit;padding:10px;border:1px solid var(--field-line);border-radius:12px;background:var(--field);color:var(--ink);min-height:46px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:block;border:1px solid var(--field-line);background:var(--field);border-radius:999px;padding:10px 14px;font-size:.92rem;min-height:42px;line-height:20px;user-select:none;transition:background .12s,border-color .12s}
+.chip small{color:var(--soft);font-size:.74rem;margin-left:3px}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:650}
+.chip input:checked+span small{color:var(--accent-ink);opacity:.85}
+.chip input:focus-visible+span{outline:3px solid var(--mint);outline-offset:2px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:420px}
+.days .chip span{padding:10px 0;text-align:center}
+.gates{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.gates .chip span{border-radius:12px;padding:8px 12px;height:100%;line-height:1.25}
+.gates .chip small{display:block;margin:2px 0 0}
+.mini{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:736px;margin:0 auto;display:flex;justify-content:space-between;align-items:baseline;background:var(--sea-2);color:var(--on-sea);border-radius:14px;padding:11px 16px;text-decoration:none;box-shadow:0 8px 26px rgba(6,24,38,.35);opacity:0;pointer-events:none;visibility:hidden}
+.mini.on{opacity:1;pointer-events:auto;visibility:visible}
+.mini span{font-size:.88rem;color:var(--on-sea-soft)}
+.mini b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+main .mini,main a.mini{color:var(--on-sea)}
+.gap{margin-top:14px}
+.hint{font-size:.84rem;color:var(--soft);margin:10px 0 0}
+.empty{font-size:.9rem;color:var(--soft);border:1px dashed var(--field-line);border-radius:12px;padding:12px;margin:0}
+.total{background:linear-gradient(160deg,var(--sea) 0%,var(--sea-2) 100%);color:var(--on-sea);border-color:transparent;box-shadow:0 10px 30px rgba(6,24,38,.28)}
+.total h2{color:var(--on-sea-soft);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.big{font-size:2.5rem;font-weight:800;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.big small{font-size:1rem;font-weight:500;color:var(--on-sea-soft)}
+.split{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.split div{background:rgba(255,255,255,.09);border-radius:12px;padding:8px 10px}
+.split b{display:block;font-size:1.06rem;font-variant-numeric:tabular-nums}
+.split span{font-size:.76rem;color:var(--on-sea-soft)}
+.note{font-size:.86rem;color:var(--on-sea-soft);margin:10px 0 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th{font-weight:600;color:var(--soft);font-size:.8rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:grid;gap:10px;margin-top:4px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:center;font-size:.88rem}
+.bar i{grid-column:1/-1;display:block;height:12px;border-radius:6px;background:var(--bar);min-width:4px}
+.bar.now i{background:var(--accent)}
+.bar b{font-variant-numeric:tabular-nums}
+details{margin-top:4px}
+summary{cursor:pointer;font-size:.9rem;color:var(--link);padding:8px 0;min-height:44px}
+.scroll{overflow-x:auto}
+footer{padding:0 16px 44px;color:var(--soft);font-size:.85rem}
+footer a,main a{color:var(--link)}
+button{font:inherit;border:1px solid var(--field-line);background:var(--field);color:var(--ink);border-radius:12px;padding:9px 12px;min-height:46px;cursor:pointer;width:100%}
+.warn{color:var(--warn)}
+@media (max-width:430px){.big{font-size:2.15rem}h1{font-size:1.45rem}.split b{font-size:.98rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a class="brand" href="https://taza.ae/">taza<i>.</i>ae</a>
+<h1>What a Dubai commute costs</h1>
+<p>Salik tolls, VAT and public parking for any month, from the official tariffs. Runs in your browser; nothing is sent anywhere.</p>
+</div><div class="lane" aria-hidden="true"></div></header>
+
+<main>
+<section aria-labelledby="h-when">
+<h2 id="h-when">Month and working days</h2>
+<div class="row">
+  <div><label for="month">Month</label><input id="month" type="month" min="2007-07"></div>
+  <div><label for="off">Days off, leave</label><input id="off" type="number" min="0" max="31" step="1" value="0" inputmode="numeric"></div>
+</div>
+<div class="gap"><label id="l-days">Days you drive to work</label>
+<div class="chips days" id="days" role="group" aria-labelledby="l-days"></div></div>
+</section>
+
+<section aria-labelledby="h-out">
+<h2 id="h-out">Way to work</h2>
+<div class="row"><div><label for="t-out">Time at the gates</label><input id="t-out" type="time" value="08:00"></div><div></div></div>
+<div class="gap"><label id="l-gout">Toll gates you pass</label><div class="chips gates" id="g-out" role="group" aria-labelledby="l-gout"></div></div>
+</section>
+
+<section aria-labelledby="h-back">
+<h2 id="h-back">Way home</h2>
+<div class="row"><div><label for="t-back">Time at the gates</label><input id="t-back" type="time" value="18:00"></div><div style="align-self:end"><button id="same" type="button">Same gates</button></div></div>
+<div class="gap"><label id="l-gback">Toll gates you pass</label><div class="chips gates" id="g-back" role="group" aria-labelledby="l-gback"></div></div>
+</section>
+
+<section aria-labelledby="h-park">
+<h2 id="h-park">Parking at work</h2>
+<div class="row">
+  <div><label for="p-mode">How you pay</label>
+  <select id="p-mode"><option value="none">Free or not needed</option><option value="ticket">Public parking, pay each day</option><option value="monthly">A monthly amount (card, private car park)</option></select></div>
+  <div id="p-monthly-box" hidden><label for="p-monthly">Amount per month, AED</label><input id="p-monthly" type="number" min="0" step="1" value="500" inputmode="decimal"></div>
+  <div id="p-zone-box" hidden><label for="p-zone">Zone letters on the sign</label><select id="p-zone"></select></div>
+</div>
+<div class="row gap" id="p-time-box" hidden>
+  <div><label for="p-in">You park at</label><input id="p-in" type="time" value="08:30"></div>
+  <div><label for="p-out">You leave at</label><input id="p-out" type="time" value="17:30"></div>
+</div>
+<p class="hint" id="p-hint"></p>
+</section>
+
+<section class="total" id="answer" aria-live="polite" aria-labelledby="h-total">
+<h2 id="h-total">Your month</h2>
+<div class="big"><span id="total">0</span> <small>AED</small></div>
+<div class="split">
+  <div><b id="s-salik">0</b><span>Salik tolls</span></div>
+  <div><b id="s-vat">0</b><span>VAT on tolls</span></div>
+  <div><b id="s-park">0</b><span>Parking</span></div>
+</div>
+<p class="note" id="summary"></p>
+</section>
+
+<section aria-labelledby="h-then">
+<h2 id="h-then">The same drive under each toll tariff</h2>
+<p class="hint" style="margin:-6px 0 12px">One working day, tolls only.</p>
+<div class="bars" id="bars"></div>
+<p class="hint">A gate that was not open yet in a period is left out of that period's sum.</p>
+</section>
+
+<section aria-labelledby="h-days">
+<h2 id="h-days">Day by day</h2>
+<details><summary>Show every working day of the month</summary>
+<div class="scroll"><table id="lines"><thead><tr><th>Date</th><th class="n">Tolls</th><th class="n">VAT</th><th class="n">Parking</th></tr></thead><tbody></tbody></table></div>
+</details>
+<p class="hint" id="ramadan-note"></p>
+</section>
+
+<section aria-labelledby="h-rates">
+<h2 id="h-rates">The toll table in force <small id="rates-date"></small></h2>
+<div class="scroll"><table id="rates"><thead><tr><th>Hours</th><th class="n">Mon to Sat</th><th class="n">Sunday</th></tr></thead><tbody></tbody></table></div>
+<p class="hint">Before VAT. In Ramadan the hours shift: see the repository. A Sunday that is a public holiday or event day is charged as Monday to Saturday.</p>
+</section>
+<a class="mini" id="mini" href="#answer" aria-label="Go to your month"><span>Your month</span><b><span id="mini-total" style="font-size:inherit;color:inherit">0</span> AED</b></a>
+</main>
+
+<footer>
+<p>Figures: the toll and parking fee schedules in Dubai's legislation and the operators' own announcements, checked on <span id="checked"></span>. Sources for every figure, the data and the code: <a href="https://github.com/taza-ae/dubai-salik-parkin">github.com/taza-ae/dubai-salik-parkin</a>. This is an estimate, not a bill: the operators' own pages decide.</p>
+<p>Made by <a href="https://taza.ae/">Taza</a>, a free map of Dubai homes with registered prices and rents. Source: Taza (https://taza.ae), dubai-salik-parkin.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
