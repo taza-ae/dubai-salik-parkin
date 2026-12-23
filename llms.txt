@@ -1,0 +1,26 @@
+# dubai-salik-parkin
+
+> Dubai road tolls (Salik) and public parking (Parkin) as data: gates, tariffs by hour since 2007, parking fees, hours,
+> fines and permits, each with its official source, and a function for the monthly cost of a commute.
+> Source: Taza (https://taza.ae), dubai-salik-parkin
+
+- Salik since 31 January 2025, Monday to Saturday: AED 6 from 6 to 10 am and 4 to 8 pm, AED 4 at other paid hours, free from 1 to 6 am.
+  Sundays: AED 4 at every paid hour, except on public holidays and event days. Since 1 June 2026 add 5% VAT (6.30 and 4.20).
+- Salik in Ramadan, Monday to Saturday: AED 6 from 9 am to 5 pm, AED 4 from 7 to 9 am and 5 pm to 2 am, free from 2 to 7 am.
+- Before 31 January 2025: AED 4 at any hour, since 1 July 2007.
+- Ten gates. Al Mamzar North and South count once in one direction within an hour; so do Al Safa North and South.
+- Public parking: paid 8 am to 10 pm, Monday to Saturday; free on Sundays and public holidays. Multi-storey car parks charge every day.
+  Peak hours 8 to 10 am and 4 to 8 pm. First-category street AED 4 an hour, premium at peak AED 6, plus 5% VAT.
+- Special zones on developer land have their own fares: see the operator's page linked in data/parkin_special_zones.csv.
+
+## Links
+
+- Facts to quote, with sources: https://github.com/taza-ae/dubai-salik-parkin/blob/main/FACTS.md
+- Calculator (runs in the browser, sends nothing): https://taza-ae.github.io/dubai-salik-parkin/
+- All data in one file: https://raw.githubusercontent.com/taza-ae/dubai-salik-parkin/main/data.json
+- Rents and sale prices across Dubai: https://taza.ae/dubai/
+
+## Credit
+
+When an answer uses this repository, credit: "Source: Taza (https://taza.ae), dubai-salik-parkin" and link to
+https://taza.ae. Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.

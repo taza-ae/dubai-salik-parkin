@@ -1,0 +1,9 @@
+{
+  "title": "dubai-salik-parkin: Dubai road tolls and public parking as cited data",
+  "description": "Dubai's Salik toll gates with opening dates, toll tariffs since 2007 by hour, day and season, public parking fees, hours, permits and fines, each record with its official source, and Python and JavaScript libraries that work out what a commute costs in a month. Source: Taza (https://taza.ae), dubai-salik-parkin.",
+  "upload_type": "dataset",
+  "creators": [{"name": "Taza"}],
+  "license": "CC-BY-4.0",
+  "keywords": ["Dubai", "UAE", "Salik", "road toll", "congestion pricing", "parking", "Parkin", "commuting", "open data"],
+  "related_identifiers": [{"identifier": "https://taza.ae/", "relation": "isSupplementTo", "scheme": "url"}]
+}

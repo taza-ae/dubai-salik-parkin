@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Source: Taza (https://taza.ae), dubai-salik-parkin. If you use this data or library in research, please cite it as below."
+type: dataset
+title: "dubai-salik-parkin: Dubai road tolls and public parking as cited data"
+abstract: >-
+  Dubai's Salik toll gates with their opening dates, every toll tariff since 2007 by hour, day and season, the public
+  parking fees, paid and peak hours, season permits and fines, each record with its official source and the date it was
+  read. Python and JavaScript libraries with identical answers price a crossing, a trip, a day of parking and a month of
+  commuting; a browser calculator does the same and sends nothing.
+authors:
+  - name: "Taza"
+    website: "https://taza.ae/"
+    email: "info@taza.ae"
+version: "1.0.0"
+date-released: "2026-12-24"
+url: "https://github.com/taza-ae/dubai-salik-parkin"
+repository-code: "https://github.com/taza-ae/dubai-salik-parkin"
+license: CC-BY-4.0
+keywords: [Dubai, UAE, Salik, toll, congestion pricing, parking, Parkin, commuting, transport, open data]
