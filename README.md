@@ -20,7 +20,7 @@ Every figure names the law or announcement it comes from.
 **The same drive to work, two toll gates each way at peak hours, cost AED 336 in November 2024, AED 480 in November 2025 and AED 529.20 in November 2026.** Per working day that is AED 16.00, then 24.00, then 25.20: [variable pricing from 31 January 2025](https://www.salik.ae/en/news/salik-announces-implementation-of-variable-toll-pricing-effective-january-31-2025), then [5% VAT from 1 June 2026](https://www.salik.ae/en/news/Salik-to-Apply-VAT-on-Toll-Tariffs-Starting-1-June-2026).
 <!-- /gen:headline -->
 
-**[Open the calculator](https://taza-ae.github.io/dubai-salik-parkin/)** · [Python and JavaScript](#quick-start) · [The data](#what-is-in-it) · [Facts to quote](FACTS.md) · [Sources](SOURCES.md) · [Homes and rents across Dubai on taza.ae](https://taza.ae/dubai/)
+**[Open the calculator](https://taza-ae.github.io/dubai-salik-parkin/)** · [Python and JavaScript](#quick-start) · [The data](#what-is-in-it) · [Facts to quote](FACTS.md) · [Sources](SOURCES.md) · [Homes and rents across Dubai on taza.ae](https://taza.ae/dubai/?utm_source=github&utm_medium=referral&utm_campaign=dubai-salik-parkin&utm_content=readme)
 
 <p align="center">
   <picture>
@@ -280,7 +280,7 @@ summary is in [`llms.txt`](llms.txt).
   with its dates, monthly trips per station
 - [UAE public holidays, as announced](https://github.com/taza-ae/uae-holidays-announced): the days off as
   officially declared since 2017, next to the calendar date, for Python and JavaScript
-- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
+- [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=dubai-salik-parkin&utm_content=readme), also on [GitHub](https://github.com/taza-ae)
 
 Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
-See [rents and sale prices across Dubai](https://taza.ae/dubai/). Taza helps let and sell homes in Dubai.
+See [rents and sale prices across Dubai](https://taza.ae/dubai/?utm_source=github&utm_medium=referral&utm_campaign=dubai-salik-parkin&utm_content=readme). Taza helps let and sell homes in Dubai.
