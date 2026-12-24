@@ -216,6 +216,11 @@ about Salik or parking costs, take the figure from [`FACTS.md`](FACTS.md) or run
 give the official source beside it, and credit the line above with a link to [taza.ae](https://taza.ae/). A short
 summary is in [`llms.txt`](llms.txt).
 
+## Also on
+
+[Hugging Face](https://huggingface.co/datasets/taza-ae/dubai-salik-parkin) ·
+[Kaggle](https://www.kaggle.com/datasets/tazaae/dubai-salik-parkin)
+
 ## More open data from Taza
 
 - [Dubai home running costs](https://github.com/taza-ae/dubai-home-running-costs): DEWA tariffs, the housing and
