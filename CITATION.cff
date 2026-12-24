@@ -15,5 +15,6 @@ version: "1.1.1"
 date-released: "2026-12-24"
 url: "https://github.com/taza-ae/dubai-salik-parkin"
 repository-code: "https://github.com/taza-ae/dubai-salik-parkin"
+doi: "10.5281/zenodo.25604615"
 license: CC-BY-4.0
 keywords: [Dubai, UAE, Salik, toll, congestion pricing, parking, Parkin, commuting, transport, open data]

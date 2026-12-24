@@ -9,6 +9,8 @@
 
 # dubai-salik-parkin: Salik toll gates, tariffs and Dubai parking zones as cited data
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25604615.svg)](https://doi.org/10.5281/zenodo.25604615)
+
 The Salik gates list with opening dates, Salik peak hours and every toll tariff since 2007, Dubai parking zones and fees
 by sign letter (A, B, C, D, their premium forms and the special zones), paid hours, permits and fines, and one function
 that adds them up: what a commute costs in a month. Python and JavaScript, no dependencies, the same answers in both.
@@ -239,6 +241,7 @@ hour in one direction.
   author  = {{Taza}},
   title   = {dubai-salik-parkin: Dubai road tolls and public parking as cited data},
   url     = {https://github.com/taza-ae/dubai-salik-parkin},
+  doi     = {10.5281/zenodo.25604615},
   version = {1.1.1}
 }
 ```
@@ -263,6 +266,7 @@ summary is in [`llms.txt`](llms.txt).
 
 ## Also on
 
+[Zenodo](https://doi.org/10.5281/zenodo.25604615) ·
 [Hugging Face](https://huggingface.co/datasets/taza-ae/dubai-salik-parkin) ·
 [Kaggle](https://www.kaggle.com/datasets/tazaae/dubai-salik-parkin)
 

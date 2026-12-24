@@ -1,7 +1,7 @@
 {
   "name": "dubai-salik-parkin",
   "github": "taza-ae/dubai-salik-parkin",
-  "doi": "",
+  "doi": "10.5281/zenodo.25604615",
   "title": "Dubai Salik Tolls and Public Parking",
   "subtitle": "Toll gates, tariffs by hour since 2007, parking fees and fines, each sourced",
   "pretty_name": "Dubai road tolls (Salik) and public parking (Parkin)",

@@ -1,5 +1,7 @@
 <!--hf-->
 <p align="center"><a href="https://github.com/taza-ae/dubai-salik-parkin"><img src="img/cover.png" alt="Salik and parking in Dubai: toll gates, tariff history, parking fees and fines. By Taza." width="100%"></a></p>
+
+[![DOI](https://zenodo.org/badge/DOI/{{DOI}}.svg)](https://doi.org/{{DOI}})
 <!--/hf-->
 
 # Dubai road tolls (Salik) and public parking (Parkin)
@@ -8,6 +10,7 @@
 permits and fines of Dubai**, each record with the law or announcement it comes from.
 
 **[Commute calculator](https://taza-ae.github.io/dubai-salik-parkin/)** · [Map of Dubai homes](https://taza.ae/) · [GitHub]({{GITHUB_URL}}) (Python and JavaScript libraries, tests) ·
+[DOI {{DOI}}](https://doi.org/{{DOI}}) ·
 <!--hf-->[Kaggle edition](https://www.kaggle.com/datasets/{{KAGGLE_ID}}/dubai-salik-parkin)<!--/hf--><!--kaggle-->[Hugging Face edition](https://huggingface.co/datasets/{{HF_ID}}/dubai-salik-parkin)<!--/kaggle-->
 
 ## This edition
@@ -35,3 +38,17 @@ special zones stand only on the operator's page, which is linked. This is a refe
 ## Credit
 
 `{{CREDIT}}` · CC BY 4.0. Tolls and fees are set by the Government of Dubai and its operators; not endorsed by them.
+
+To cite: Taza, "dubai-salik-parkin: Dubai road tolls and public parking as cited data",
+{{GITHUB_URL}}, doi:{{DOI}}.
+
+```bibtex
+@misc{taza_dubai_salik_parkin,
+  author       = {{Taza}},
+  title        = {dubai-salik-parkin: Dubai road tolls and public parking as cited data},
+  year         = {2026},
+  howpublished = {\url{https://github.com/taza-ae/dubai-salik-parkin}},
+  doi          = {{{DOI}}},
+  note         = {Source: Taza (https://taza.ae), dubai-salik-parkin}
+}
+```
