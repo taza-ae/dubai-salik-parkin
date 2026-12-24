@@ -56,13 +56,16 @@
    "parkin_variable_tariff",
    "parkin_news_2025_03_26"
   ],
-  "note": "Paid from 8 am to 10 pm, Monday to Saturday; free on Sundays and public holidays. The fee schedule is in force from 1 April 2025 and the operator applied it from 4 April 2025, the day used here. Peak hours and the Ramadan hours are those of the resolution of May 2026; in Ramadan the operator's own page gives the evening period as 8 pm to 10 pm, where the resolution says 8 pm to midnight."
+  "note": "For the standard letters A to D and their premium forms: paid from 8 am to 10 pm, Monday to Saturday; free on Sundays and public holidays. Other letters keep their own hours, some of them every day: see parkin_special_zones.csv. The fee schedule is in force from 1 April 2025 and the operator applied it from 4 April 2025, the day used here. Peak hours and the Ramadan hours are those of the resolution of May 2026; in Ramadan the operator's own page gives the evening period as 8 pm to 10 pm, where the resolution says 8 pm to midnight. The operator's page now calls the day ticket of a plot 14 hours, the length of a paid day; the schedule says 24 hours."
  },
  "vat": {
+  "from": "2026-06-01",
   "rate": 0.05,
   "sources": [
+   "parkin_results_q2_2026",
+   "parkin_press_vat_2026",
    "parkin_zones_page"
   ],
-  "note": "The operator shows every fare as the fee of the schedule plus 5% VAT. No page read says since when VAT has been added, so the functions add it on every day they answer for and return the fee before VAT beside it."
+  "note": "Added to the fee of the schedule from 1 June 2026. Before that day the driver paid the fee alone: the operator settled the tax for earlier months with the authorities and did not charge it to drivers."
  }
 }

@@ -1,6 +1,6 @@
 # dubai-salik-parkin
 
-> Dubai road tolls (Salik) and public parking (Parkin) as data: gates, tariffs by hour since 2007, parking fees, hours,
+> Salik toll gates and peak hours, Dubai parking zones and fees (Parkin) as data: gates, tariffs by hour since 2007, hours,
 > fines and permits, each with its official source, and a function for the monthly cost of a commute.
 > Source: Taza (https://taza.ae), dubai-salik-parkin
 
@@ -9,9 +9,10 @@
 - Salik in Ramadan, Monday to Saturday: AED 6 from 9 am to 5 pm, AED 4 from 7 to 9 am and 5 pm to 2 am, free from 2 to 7 am.
 - Before 31 January 2025: AED 4 at any hour, since 1 July 2007.
 - Ten gates. Al Mamzar North and South count once in one direction within an hour; so do Al Safa North and South.
-- Public parking: paid 8 am to 10 pm, Monday to Saturday; free on Sundays and public holidays. Multi-storey car parks charge every day.
-  Peak hours 8 to 10 am and 4 to 8 pm. First-category street AED 4 an hour, premium at peak AED 6, plus 5% VAT.
-- Special zones on developer land have their own fares: see the operator's page linked in data/parkin_special_zones.csv.
+- Public parking, zones A to D and their premium forms: paid 8 am to 10 pm, Monday to Saturday; free on Sundays and public holidays. Multi-storey car parks charge every day.
+- Not free on Sunday: zones W (Al Karama, Al Qusais First, Madinat Dubai Al Melaheyah), N (Al Quoz Industrial Second), V (Al Aweer market), M and MP (mosques), GP in Business Bay, G on Dubai Islands.
+  Peak hours 8 to 10 am and 4 to 8 pm. First-category street AED 4 an hour, premium at peak AED 6. Since 1 June 2026 add 5% VAT (4.20 and 6.30); before that day there was none.
+- Special zones have their own hours and fares: areas, codes and hours are in data/parkin_special_zones.csv, fares on the operator's page linked there.
 
 ## Links
 

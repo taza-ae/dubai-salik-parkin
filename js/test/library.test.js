@@ -20,7 +20,7 @@ function run(c) {
     case "salik_trip":
       return salikTrip(a.legs, { ramadan: a.ramadan ?? null, holidayOrEvent: a.holiday_or_event ?? false });
     case "parking_fee":
-      return parkingFee(a.zone, a.hours, { peak: a.peak ?? false });
+      return parkingFee(a.zone, a.hours, { peak: a.peak ?? false, on: a.on ?? null });
     case "parking_day":
       return parkingDay(a.zone, a.arrive, a.leave, { on: a.on ?? null, holidays: a.holidays ?? [], ramadan: a.ramadan ?? null });
     case "commute_month":

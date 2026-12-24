@@ -162,6 +162,22 @@ def block(path, name, body):
     write(path, pat.sub(lambda m: m.group(1) + body + "\n" + m.group(2), s))
 
 
+def sunday_paid():
+    """The zones that charge on Sundays, with their areas, from the table."""
+    by = {}
+    for z in d.data["parking"]["special_zones"]:
+        if z["free_on_sunday"] == "no":
+            by.setdefault(z["zone"], []).append(z["area"])
+    shared = {z["zone"] for z in d.data["parking"]["special_zones"] if z["free_on_sunday"] != "no"}
+    whole = ["%s (%s)" % (k, v[0]) for k, v in by.items() if k not in shared and k not in ("M", "MP")]
+    part = ["%s in %s" % (k, v[0]) for k, v in by.items() if k in shared]
+    return "zones " + ", ".join(whole) + ", M and MP (car parks around mosques), " + " and ".join(part)
+
+
+def sunday(z):
+    return {"yes": "yes", "no": "**no**", "": "see the sign"}[z["free_on_sunday"]]
+
+
 def main():
     ms = [month("2024-11"), month("2025-11"), month("2026-11")]
     for theme, c in THEMES.items():
@@ -196,6 +212,19 @@ def main():
         zones.append("| %s | %s | %s |" % (code, d.parking_zone(code)["description"], " | ".join(cells)))
     block("README.md", "zones", "\n".join(zones))
 
+    sp = ["| Letters | Area | Sign code | Paid hours | Free on Sunday |", "|---|---|---|---|---|"]
+    for z in d.data["parking"]["special_zones"]:
+        if z["zone"] in "IJK":
+            continue
+        letters = "E, I, J, K, L" if z["zone"] == "E" else z["zone"]
+        if z["zone"] == "L" or not z["hours"]:
+            continue
+        hours = {"00:00-24:00": "round the clock"}.get(z["hours"], z["hours"].replace("-", " to ").replace("24:00", "midnight"))
+        sp.append("| %s | %s | %s | %s | %s |" % (letters, z["area"], z["code"], hours, sunday(z)))
+    other = ["%s (%s)" % (z["area"], z["code"]) for z in d.data["parking"]["special_zones"] if not z["hours"]]
+    sp += ["", "The operator's pages also give codes, without hours, for %s and %s: read the sign there." % (", ".join(other[:-1]), other[-1])]
+    block("README.md", "special", "\n".join(sp))
+
     gl = ["| Gate | Road | Opened |", "|---|---|---|"]
     for g in rows("salik_gates"):
         gl.append("| %s | %s | %s |" % (g["gate"], g["road"], nice(g["opened"])))
@@ -218,7 +247,10 @@ def main():
         % (viol["unregistered_plate_1"], viol["unregistered_plate_2"], viol["unregistered_plate_3"], link("Executive Council Resolution No. 19 of 2010", "ecr_19_2010")),
         "An hour of street parking in the first category is AED %d; in a premium space at peak hours it is AED %d, before VAT (%s)."
         % (d.parking_fee("A", 1)["aed"], d.parking_fee("AP", 1, peak=True)["aed"], link("Executive Council Resolution No. 46 of 2025", "ecr_46_2025")),
-        "Public parking is free on Sundays and public holidays, and from 10 pm to 8 am; multi-storey car parks charge every day. The free day was Friday until March 2022 (%s)." % link("Executive Council Resolution No. 18 of 2022", "ecr_18_2022"),
+        "Parking in the standard zones A to D is free on Sundays and public holidays, and from 10 pm to 8 am. The free day was Friday until March 2022 (%s)." % link("Executive Council Resolution No. 18 of 2022", "ecr_18_2022"),
+        "Not every zone is free on Sundays: %s charge every day, and so do multi-storey car parks (%s)." % (sunday_paid(), link("Parkin", "parkin_zones_page")),
+        "5%% VAT is added to parking from 1 June 2026: an hour in zone A costs AED %.2f, and cost AED %.2f until the end of May (%s)."
+        % (d.parking_fee("A", 1, on="2026-06-01")["total"], d.parking_fee("A", 1, on="2026-05-30")["total"], link("Parkin, second quarter 2026, note 32", "parkin_results_q2_2026")),
         "Parking without paying: AED %s; staying past the ticket: AED %s; a space for people with disabilities without a permit: AED %s (%s)."
         % (fine["street_unpaid"], fine["street_expired"], big(fine["street_disabled_space"]), link("Executive Council Resolution No. 5 of 2016", "ecr_5_2016")),
         "A one-month permit costs AED %s for street spaces and AED %s for plots before VAT; twelve months cost AED %s and %s (%s)."

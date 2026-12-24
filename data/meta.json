@@ -1,8 +1,8 @@
 {
- "version": "1.0.0",
+ "version": "1.1.0",
  "terms_notes": [
   "Salik's site ([terms of use](https://www.salik.ae/en/terms-of-use)) forbids copying its content and reading it with programs. Nothing here is copied from it and no script in this repository reads it: the figures are stated in our own words, each beside the law that sets it where there is one, and the pages are linked so that a person can check them.",
-  "Parkin's site ([terms](https://www.parkin.ae/terms-conditions?type=terms-condition)) forbids copying, and summaries, of its content; its news section may be reproduced for editorial purposes. Parking fees, hours, permit fees and fines are therefore taken from Dubai's legislation, and Parkin's pages are linked for checking only. The zones whose fares exist only on Parkin's page are named and linked, not copied.",
+  "Parkin's site ([terms](https://www.parkin.ae/terms-conditions?type=terms-condition)) forbids copying, and summaries, of its content; its news section may be reproduced for editorial purposes. Parking fees, permit fees and fines are therefore taken from Dubai's legislation. For the zones outside the standard schedule we state only the area, the hours and the days, as facts; their fares are linked, not copied. Its terms do not forbid programs, so `tools/check_sources.py` reads one page once a month, compares it with these tables and keeps nothing.",
   "The Dubai Legislation Portal ([terms](https://dlp.dubai.gov.ae/en/Pages/TermsAndConditions.aspx)) allows personal and research use of its texts and forbids republishing them. The fees and dates set by law are stated here as facts with a link to each text; no text of a law is reproduced. The English texts are translations: the Arabic text prevails.",
   "Pages that no longer exist are cited through dated copies in the Internet Archive.",
   "Our own text and tables are under CC BY 4.0 and the code under MIT: see LICENSE and LICENSE-DATA.md."

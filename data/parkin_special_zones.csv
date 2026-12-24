@@ -1,20 +1,34 @@
-zone,place,url,sources,note
-E,a master community,https://www.parkin.ae/parking-information,parkin_zones_page,
-F,business parks of a free zone,https://www.parkin.ae/parking-information,parkin_zones_page,
-G,a master community,https://www.parkin.ae/parking-information,parkin_zones_page,
-GP,two central districts,https://www.parkin.ae/parking-information,parkin_zones_page,Premium.
-H,a master community,https://www.parkin.ae/parking-information,parkin_zones_page,
-I,a master community,https://www.parkin.ae/parking-information,parkin_zones_page,
-J,a master community,https://www.parkin.ae/parking-information,parkin_zones_page,
-K,a master community,https://www.parkin.ae/parking-information,parkin_zones_page,
-L,a master community,https://www.parkin.ae/parking-information,parkin_zones_page,
-M,car parks around mosques,https://www.parkin.ae/parking-information,parkin_zones_page,Charged round the clock outside prayer times; worshippers park free for up to an hour at prayer time.
-MP,"car parks around mosques, premium",https://www.parkin.ae/parking-information,parkin_zones_page,As zone M.
-N,an industrial area,https://www.parkin.ae/parking-information,parkin_zones_page,Charged round the clock.
-Q,a residential community,https://www.parkin.ae/parking-information,parkin_zones_page,
-S,a master community,https://www.parkin.ae/parking-information,parkin_zones_page,
-T,business parks and a residential community,https://www.parkin.ae/parking-information,parkin_zones_page,
-V,a wholesale market,https://www.parkin.ae/parking-information,parkin_zones_page,Charged round the clock.
-W,two older districts,https://www.parkin.ae/parking-information,parkin_zones_page,Charged round the clock.
-WP,a central district,https://www.parkin.ae/parking-information,parkin_zones_page,Premium.
-X,car parks beside the exhibition centre,https://www.parkin.ae/parking-information,parkin_zones_page,On the days of the listed events the fee in the schedule is AED 25 an hour before VAT; on other days the zone is charged as premium street parking.
+zone,area,code,hours,days,free_on_sunday,url,sources,note
+E,Jumeirah Lakes Towers,,08:00-22:00,mon-sat,yes,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info,
+F,"Dubai Knowledge Park, Dubai Media City, Dubai Internet City",,08:00-22:00,mon-sat,yes,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info,
+F,Dubai International Academic City,812F,,,,https://www.parkin.ae/subscription-map,parkin_subscriptions_page,The page read gives the code but not the hours: the sign decides.
+F,Dubai Production City,685F,,,,https://www.parkin.ae/subscription-map,parkin_subscriptions_page,The page read gives the code but not the hours: the sign decides.
+F,Dubai Science Park,672F,,,,https://www.parkin.ae/subscription-map,parkin_subscriptions_page,The page read gives the code but not the hours: the sign decides.
+F,Dubai Maritime City,321F,,,,https://www.parkin.ae/subscription-map,parkin_subscriptions_page,The page read gives the code but not the hours: the sign decides.
+G,Dubai Hills,631G,08:00-22:00,mon-sat,yes,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info parkin_subscriptions_page,
+G,Dubai Islands,101G,00:00-24:00,every day,no,https://www.parkin.ae/subscription-map,parkin_subscriptions_page gulfbusiness_2026_10_26,"Same letter as Dubai Hills, but charged round the clock."
+GP,"Burj Khalifa district, Dubai Healthcare City",,08:00-22:00,mon-sat,yes,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info,Premium.
+GP,Business Bay,,08:00-24:00,every day,no,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info,Premium. The page writes the end as 11:59 pm.
+H,Damac Hills,676H,08:00-22:00,mon-sat,yes,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info parkin_subscriptions_page,
+I,Jumeirah Lakes Towers,,08:00-22:00,mon-sat,yes,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info,
+J,Jumeirah Lakes Towers,,08:00-22:00,mon-sat,yes,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info,
+K,Jumeirah Lakes Towers,,08:00-22:00,mon-sat,yes,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info,
+L,Jumeirah Lakes Towers,,08:00-22:00,mon-sat,yes,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info,
+M,Car parks around mosques,,00:00-24:00,every day,no,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info parkin_news_mosques_2025,Charged round the clock outside prayer times; worshippers park free for up to an hour at prayer time.
+MP,"Car parks around mosques, premium",,00:00-24:00,every day,no,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info parkin_news_mosques_2025,As zone M.
+N,Al Quoz Industrial Second,,00:00-24:00,every day,no,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info,
+P,Al Furjan,591P,08:00-24:00,,,https://www.parkin.ae/subscription-map,parkin_subscriptions_page emirates247_2026_11_12,The days are not stated on the pages read: the sign decides.
+Q,International City,621Q,08:00-24:00,mon-sat,yes,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info parkin_subscriptions_page,
+S,Dubai Sports City,682S,08:00-22:00,mon-sat,yes,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info parkin_subscriptions_page,
+S,Dubai Maritime City,321S,,,,https://www.parkin.ae/subscription-map,parkin_subscriptions_page,The page read gives the code but not the hours: the sign decides.
+T,Dubai Studio City,675T,08:00-22:00,mon-sat,yes,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info parkin_subscriptions_page,
+T,Dubai Outsource City,812T,08:00-22:00,mon-sat,yes,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info parkin_subscriptions_page,
+T,Jumeirah Village Triangle,684T,08:00-22:00,mon-sat,yes,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info parkin_subscriptions_page,
+T,Warsan Industrial,622T,08:00-22:00,,,https://www.parkin.ae/subscription-map,parkin_subscriptions_page gulfbusiness_2026_10_26,The days are not stated on the pages read: the sign decides.
+T,Jebel Ali Industrial,599T,08:00-22:00,,,https://www.parkin.ae/subscription-map,parkin_subscriptions_page national_2026_11_07,The days are not stated on the pages read: the sign decides.
+T,Madinat Badr,261T,,,,https://www.parkin.ae/subscription-map,parkin_subscriptions_page,The page read gives the code but not the hours: the sign decides.
+TR,"Jumeirah Village Triangle, villa areas",684TR,,,,https://www.parkin.ae/subscription-map,parkin_subscriptions_page gulfnews_2026_12_12,The page read gives the code but not the hours: the sign decides. One free yearly permit for each villa.
+V,"Fruit and Vegetable Market, Al Aweer",614V,00:00-24:00,every day,no,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info parkin_subscriptions_page,
+W,"Al Karama, Al Qusais First, Madinat Dubai Al Melaheyah",,00:00-24:00,every day,no,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info,
+WP,Al Kifaf,,08:00-22:00,mon-sat,yes,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info,Premium.
+X,"Trade Centre First and Second, Zaabeel Second",,08:00-22:00,mon-sat,yes,https://www.parkin.ae/parking-information,parkin_zones_page parkin_general_info ecr_46_2025,On the days of the listed events the fee in the schedule is AED 25 an hour before VAT; on other days the zone is charged as premium street parking.

@@ -1,6 +1,6 @@
 {
   "name": "dubai-salik-parkin",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Dubai road tolls and public parking as cited data, with a commute cost function. Not published to npm: use it from this repository.",
   "type": "module",

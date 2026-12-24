@@ -85,12 +85,16 @@ Parking fee for every ticket length, 42 rows.
 
 ## `data/parkin_special_zones.csv`
 
-The other zone letters on signs, whose fares stand only on the operator's page, 19 rows.
+The other zone letters on signs by area: hours, days and a link to the operator's fares, 33 rows.
 
 | Column | Meaning |
 |---|---|
 | `zone` | Letters on the sign |
-| `place` | Kind of place the zone is for |
+| `area` | Areas the letter stands for, as the operator names them |
+| `code` | Area code and letter on the sign, where the operator gives it |
+| `hours` | Paid hours as from-to; empty when the operator's pages do not state them |
+| `days` | mon-sat, or every day; empty when not stated |
+| `free_on_sunday` | yes or no; empty when not stated |
 | `url` | Operator's page with the fares |
 | `sources` | Ids of the sources, separated by spaces; see SOURCES.md |
 | `note` | What to know about this record |
@@ -115,7 +119,7 @@ The fee schedules of 2016, 2020 and 2025, 106 rows.
 
 ## `data/parkin_history.csv`
 
-What changed in public parking, 12 rows.
+What changed in public parking, 18 rows.
 
 | Column | Meaning |
 |---|---|
@@ -173,7 +177,23 @@ Ramadan as announced in the UAE, 2 rows.
 
 ## `data/parkin_rules.json`
 
-Paid and peak hours for normal and Ramadan days, free days, longest stays and the VAT rate.
+Paid and peak hours for normal and Ramadan days, free days and longest stays of the standard zones; the VAT rate and the
+first day it was charged (`vat.from`).
+
+## `data/hand_checks.csv`
+
+Days on which the pages that the monthly check does not read were opened in a browser and compared with the tables.
+
+| Column | Meaning |
+|---|---|
+| `date` | Day of the reading |
+| `pages` | Ids of the sources read, separated by spaces |
+| `outcome` | What came of it |
+
+## `data/last_check.json`
+
+The day and outcome of the last run of `tools/check_sources.py`: whether the operator's zone table agrees with ours, how
+many of the other addresses answered, and when the toll operator's pages were last opened. Written once a month.
 
 ## `data.json`
 

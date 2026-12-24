@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23",
+ "checked": "2026-12-24",
  "credit": "Source: Taza (https://taza.ae), dubai-salik-parkin",
  "name": "dubai-salik-parkin",
  "parking": {
@@ -370,12 +370,21 @@
    },
    {
     "date": "2025-04-04",
-    "event": "The variable tariff is applied: peak hours 8 to 10 am and 4 to 8 pm, AED 6 an hour in premium spaces and AED 4 in others before VAT; about 40% of public spaces are premium",
+    "event": "The variable tariff is applied: peak hours 8 to 10 am and 4 to 8 pm, AED 6 an hour in premium spaces and AED 4 in others; about 40% of public spaces are premium",
     "note": "",
     "precision": "day",
     "sources": [
      "parkin_news_2025_03_26",
      "parkin_variable_tariff"
+    ]
+   },
+   {
+    "date": "2025-05-26",
+    "event": "Paid public parking begins in Mirdif",
+    "note": "",
+    "precision": "day",
+    "sources": [
+     "parkin_news_mirdif_2025"
     ]
    },
    {
@@ -397,12 +406,63 @@
     ]
    },
    {
+    "date": "2026-02-01",
+    "event": "Paid parking begins in International City (621Q), 8 am to midnight",
+    "note": "",
+    "precision": "day",
+    "sources": [
+     "gulfnews_2026_01_06",
+     "parkin_subscriptions_page"
+    ]
+   },
+   {
     "date": "2026-05-18",
     "event": "Administrative Resolution No. (363) of 2026 sets peak hours, Ramadan hours, the tests for a premium location and the list of events",
     "note": "In force on publication.",
     "precision": "day",
     "sources": [
      "ar_363_2026"
+    ]
+   },
+   {
+    "date": "2026-06-01",
+    "event": "5% VAT is added to every parking fee, permit and reservation; the fees themselves do not change",
+    "note": "Until 31 May 2026 the driver paid the fee of the schedule with nothing on top.",
+    "precision": "day",
+    "sources": [
+     "parkin_results_q2_2026",
+     "parkin_press_vat_2026"
+    ]
+   },
+   {
+    "date": "2026-10-01",
+    "event": "Paid parking in Warsan Industrial (622T) and on Dubai Islands (101G, round the clock)",
+    "note": "Reported on 26 October 2026; the first day of charging was not stated.",
+    "precision": "month",
+    "sources": [
+     "gulfbusiness_2026_10_26",
+     "parkin_subscriptions_page"
+    ]
+   },
+   {
+    "date": "2026-11-01",
+    "event": "Paid parking in Al Furjan (591P, 8 am to midnight) and Jebel Ali Industrial (599T)",
+    "note": "Reported on 7 and 12 November 2026; the first day of charging was not stated.",
+    "precision": "month",
+    "sources": [
+     "emirates247_2026_11_12",
+     "national_2026_11_07",
+     "parkin_subscriptions_page"
+    ]
+   },
+   {
+    "date": "2026-12-15",
+    "event": "Paid parking begins in the villa areas of Jumeirah Village Triangle (684TR); one free yearly permit for each villa",
+    "note": "",
+    "precision": "day",
+    "sources": [
+     "gulfnews_2026_12_12",
+     "parkin_subscriptions_page"
     ]
    }
   ],
@@ -434,7 +494,7 @@
      ]
     ]
    },
-   "note": "Paid from 8 am to 10 pm, Monday to Saturday; free on Sundays and public holidays. The fee schedule is in force from 1 April 2025 and the operator applied it from 4 April 2025, the day used here. Peak hours and the Ramadan hours are those of the resolution of May 2026; in Ramadan the operator's own page gives the evening period as 8 pm to 10 pm, where the resolution says 8 pm to midnight.",
+   "note": "For the standard letters A to D and their premium forms: paid from 8 am to 10 pm, Monday to Saturday; free on Sundays and public holidays. Other letters keep their own hours, some of them every day: see parkin_special_zones.csv. The fee schedule is in force from 1 April 2025 and the operator applied it from 4 April 2025, the day used here. Peak hours and the Ramadan hours are those of the resolution of May 2026; in Ramadan the operator's own page gives the evening period as 8 pm to 10 pm, where the resolution says 8 pm to midnight. The operator's page now calls the day ticket of a plot 14 hours, the length of a paid day; the schedule says 24 hours.",
    "ramadan": {
     "paid": [
      [
@@ -467,172 +527,468 @@
   },
   "special_zones": [
    {
+    "area": "Jumeirah Lakes Towers",
+    "code": "",
+    "days": "mon-sat",
+    "free_on_sunday": "yes",
+    "hours": "08:00-22:00",
     "note": "",
-    "place": "a master community",
     "sources": [
-     "parkin_zones_page"
+     "parkin_zones_page",
+     "parkin_general_info"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "E"
    },
    {
+    "area": "Dubai Knowledge Park, Dubai Media City, Dubai Internet City",
+    "code": "",
+    "days": "mon-sat",
+    "free_on_sunday": "yes",
+    "hours": "08:00-22:00",
     "note": "",
-    "place": "business parks of a free zone",
     "sources": [
-     "parkin_zones_page"
+     "parkin_zones_page",
+     "parkin_general_info"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "F"
    },
    {
-    "note": "",
-    "place": "a master community",
+    "area": "Dubai International Academic City",
+    "code": "812F",
+    "days": "",
+    "free_on_sunday": "",
+    "hours": "",
+    "note": "The page read gives the code but not the hours: the sign decides.",
     "sources": [
-     "parkin_zones_page"
+     "parkin_subscriptions_page"
+    ],
+    "url": "https://www.parkin.ae/subscription-map",
+    "zone": "F"
+   },
+   {
+    "area": "Dubai Production City",
+    "code": "685F",
+    "days": "",
+    "free_on_sunday": "",
+    "hours": "",
+    "note": "The page read gives the code but not the hours: the sign decides.",
+    "sources": [
+     "parkin_subscriptions_page"
+    ],
+    "url": "https://www.parkin.ae/subscription-map",
+    "zone": "F"
+   },
+   {
+    "area": "Dubai Science Park",
+    "code": "672F",
+    "days": "",
+    "free_on_sunday": "",
+    "hours": "",
+    "note": "The page read gives the code but not the hours: the sign decides.",
+    "sources": [
+     "parkin_subscriptions_page"
+    ],
+    "url": "https://www.parkin.ae/subscription-map",
+    "zone": "F"
+   },
+   {
+    "area": "Dubai Maritime City",
+    "code": "321F",
+    "days": "",
+    "free_on_sunday": "",
+    "hours": "",
+    "note": "The page read gives the code but not the hours: the sign decides.",
+    "sources": [
+     "parkin_subscriptions_page"
+    ],
+    "url": "https://www.parkin.ae/subscription-map",
+    "zone": "F"
+   },
+   {
+    "area": "Dubai Hills",
+    "code": "631G",
+    "days": "mon-sat",
+    "free_on_sunday": "yes",
+    "hours": "08:00-22:00",
+    "note": "",
+    "sources": [
+     "parkin_zones_page",
+     "parkin_general_info",
+     "parkin_subscriptions_page"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "G"
    },
    {
-    "note": "Premium.",
-    "place": "two central districts",
+    "area": "Dubai Islands",
+    "code": "101G",
+    "days": "every day",
+    "free_on_sunday": "no",
+    "hours": "00:00-24:00",
+    "note": "Same letter as Dubai Hills, but charged round the clock.",
     "sources": [
-     "parkin_zones_page"
+     "parkin_subscriptions_page",
+     "gulfbusiness_2026_10_26"
+    ],
+    "url": "https://www.parkin.ae/subscription-map",
+    "zone": "G"
+   },
+   {
+    "area": "Burj Khalifa district, Dubai Healthcare City",
+    "code": "",
+    "days": "mon-sat",
+    "free_on_sunday": "yes",
+    "hours": "08:00-22:00",
+    "note": "Premium.",
+    "sources": [
+     "parkin_zones_page",
+     "parkin_general_info"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "GP"
    },
    {
-    "note": "",
-    "place": "a master community",
+    "area": "Business Bay",
+    "code": "",
+    "days": "every day",
+    "free_on_sunday": "no",
+    "hours": "08:00-24:00",
+    "note": "Premium. The page writes the end as 11:59 pm.",
     "sources": [
-     "parkin_zones_page"
+     "parkin_zones_page",
+     "parkin_general_info"
+    ],
+    "url": "https://www.parkin.ae/parking-information",
+    "zone": "GP"
+   },
+   {
+    "area": "Damac Hills",
+    "code": "676H",
+    "days": "mon-sat",
+    "free_on_sunday": "yes",
+    "hours": "08:00-22:00",
+    "note": "",
+    "sources": [
+     "parkin_zones_page",
+     "parkin_general_info",
+     "parkin_subscriptions_page"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "H"
    },
    {
+    "area": "Jumeirah Lakes Towers",
+    "code": "",
+    "days": "mon-sat",
+    "free_on_sunday": "yes",
+    "hours": "08:00-22:00",
     "note": "",
-    "place": "a master community",
     "sources": [
-     "parkin_zones_page"
+     "parkin_zones_page",
+     "parkin_general_info"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "I"
    },
    {
+    "area": "Jumeirah Lakes Towers",
+    "code": "",
+    "days": "mon-sat",
+    "free_on_sunday": "yes",
+    "hours": "08:00-22:00",
     "note": "",
-    "place": "a master community",
     "sources": [
-     "parkin_zones_page"
+     "parkin_zones_page",
+     "parkin_general_info"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "J"
    },
    {
+    "area": "Jumeirah Lakes Towers",
+    "code": "",
+    "days": "mon-sat",
+    "free_on_sunday": "yes",
+    "hours": "08:00-22:00",
     "note": "",
-    "place": "a master community",
     "sources": [
-     "parkin_zones_page"
+     "parkin_zones_page",
+     "parkin_general_info"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "K"
    },
    {
+    "area": "Jumeirah Lakes Towers",
+    "code": "",
+    "days": "mon-sat",
+    "free_on_sunday": "yes",
+    "hours": "08:00-22:00",
     "note": "",
-    "place": "a master community",
     "sources": [
-     "parkin_zones_page"
+     "parkin_zones_page",
+     "parkin_general_info"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "L"
    },
    {
+    "area": "Car parks around mosques",
+    "code": "",
+    "days": "every day",
+    "free_on_sunday": "no",
+    "hours": "00:00-24:00",
     "note": "Charged round the clock outside prayer times; worshippers park free for up to an hour at prayer time.",
-    "place": "car parks around mosques",
     "sources": [
-     "parkin_zones_page"
+     "parkin_zones_page",
+     "parkin_general_info",
+     "parkin_news_mosques_2025"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "M"
    },
    {
+    "area": "Car parks around mosques, premium",
+    "code": "",
+    "days": "every day",
+    "free_on_sunday": "no",
+    "hours": "00:00-24:00",
     "note": "As zone M.",
-    "place": "car parks around mosques, premium",
     "sources": [
-     "parkin_zones_page"
+     "parkin_zones_page",
+     "parkin_general_info",
+     "parkin_news_mosques_2025"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "MP"
    },
    {
-    "note": "Charged round the clock.",
-    "place": "an industrial area",
+    "area": "Al Quoz Industrial Second",
+    "code": "",
+    "days": "every day",
+    "free_on_sunday": "no",
+    "hours": "00:00-24:00",
+    "note": "",
     "sources": [
-     "parkin_zones_page"
+     "parkin_zones_page",
+     "parkin_general_info"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "N"
    },
    {
-    "note": "",
-    "place": "a residential community",
+    "area": "Al Furjan",
+    "code": "591P",
+    "days": "",
+    "free_on_sunday": "",
+    "hours": "08:00-24:00",
+    "note": "The days are not stated on the pages read: the sign decides.",
     "sources": [
-     "parkin_zones_page"
+     "parkin_subscriptions_page",
+     "emirates247_2026_11_12"
+    ],
+    "url": "https://www.parkin.ae/subscription-map",
+    "zone": "P"
+   },
+   {
+    "area": "International City",
+    "code": "621Q",
+    "days": "mon-sat",
+    "free_on_sunday": "yes",
+    "hours": "08:00-24:00",
+    "note": "",
+    "sources": [
+     "parkin_zones_page",
+     "parkin_general_info",
+     "parkin_subscriptions_page"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "Q"
    },
    {
+    "area": "Dubai Sports City",
+    "code": "682S",
+    "days": "mon-sat",
+    "free_on_sunday": "yes",
+    "hours": "08:00-22:00",
     "note": "",
-    "place": "a master community",
     "sources": [
-     "parkin_zones_page"
+     "parkin_zones_page",
+     "parkin_general_info",
+     "parkin_subscriptions_page"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "S"
    },
    {
-    "note": "",
-    "place": "business parks and a residential community",
+    "area": "Dubai Maritime City",
+    "code": "321S",
+    "days": "",
+    "free_on_sunday": "",
+    "hours": "",
+    "note": "The page read gives the code but not the hours: the sign decides.",
     "sources": [
-     "parkin_zones_page"
+     "parkin_subscriptions_page"
+    ],
+    "url": "https://www.parkin.ae/subscription-map",
+    "zone": "S"
+   },
+   {
+    "area": "Dubai Studio City",
+    "code": "675T",
+    "days": "mon-sat",
+    "free_on_sunday": "yes",
+    "hours": "08:00-22:00",
+    "note": "",
+    "sources": [
+     "parkin_zones_page",
+     "parkin_general_info",
+     "parkin_subscriptions_page"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "T"
    },
    {
-    "note": "Charged round the clock.",
-    "place": "a wholesale market",
+    "area": "Dubai Outsource City",
+    "code": "812T",
+    "days": "mon-sat",
+    "free_on_sunday": "yes",
+    "hours": "08:00-22:00",
+    "note": "",
     "sources": [
-     "parkin_zones_page"
+     "parkin_zones_page",
+     "parkin_general_info",
+     "parkin_subscriptions_page"
+    ],
+    "url": "https://www.parkin.ae/parking-information",
+    "zone": "T"
+   },
+   {
+    "area": "Jumeirah Village Triangle",
+    "code": "684T",
+    "days": "mon-sat",
+    "free_on_sunday": "yes",
+    "hours": "08:00-22:00",
+    "note": "",
+    "sources": [
+     "parkin_zones_page",
+     "parkin_general_info",
+     "parkin_subscriptions_page"
+    ],
+    "url": "https://www.parkin.ae/parking-information",
+    "zone": "T"
+   },
+   {
+    "area": "Warsan Industrial",
+    "code": "622T",
+    "days": "",
+    "free_on_sunday": "",
+    "hours": "08:00-22:00",
+    "note": "The days are not stated on the pages read: the sign decides.",
+    "sources": [
+     "parkin_subscriptions_page",
+     "gulfbusiness_2026_10_26"
+    ],
+    "url": "https://www.parkin.ae/subscription-map",
+    "zone": "T"
+   },
+   {
+    "area": "Jebel Ali Industrial",
+    "code": "599T",
+    "days": "",
+    "free_on_sunday": "",
+    "hours": "08:00-22:00",
+    "note": "The days are not stated on the pages read: the sign decides.",
+    "sources": [
+     "parkin_subscriptions_page",
+     "national_2026_11_07"
+    ],
+    "url": "https://www.parkin.ae/subscription-map",
+    "zone": "T"
+   },
+   {
+    "area": "Madinat Badr",
+    "code": "261T",
+    "days": "",
+    "free_on_sunday": "",
+    "hours": "",
+    "note": "The page read gives the code but not the hours: the sign decides.",
+    "sources": [
+     "parkin_subscriptions_page"
+    ],
+    "url": "https://www.parkin.ae/subscription-map",
+    "zone": "T"
+   },
+   {
+    "area": "Jumeirah Village Triangle, villa areas",
+    "code": "684TR",
+    "days": "",
+    "free_on_sunday": "",
+    "hours": "",
+    "note": "The page read gives the code but not the hours: the sign decides. One free yearly permit for each villa.",
+    "sources": [
+     "parkin_subscriptions_page",
+     "gulfnews_2026_12_12"
+    ],
+    "url": "https://www.parkin.ae/subscription-map",
+    "zone": "TR"
+   },
+   {
+    "area": "Fruit and Vegetable Market, Al Aweer",
+    "code": "614V",
+    "days": "every day",
+    "free_on_sunday": "no",
+    "hours": "00:00-24:00",
+    "note": "",
+    "sources": [
+     "parkin_zones_page",
+     "parkin_general_info",
+     "parkin_subscriptions_page"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "V"
    },
    {
-    "note": "Charged round the clock.",
-    "place": "two older districts",
+    "area": "Al Karama, Al Qusais First, Madinat Dubai Al Melaheyah",
+    "code": "",
+    "days": "every day",
+    "free_on_sunday": "no",
+    "hours": "00:00-24:00",
+    "note": "",
     "sources": [
-     "parkin_zones_page"
+     "parkin_zones_page",
+     "parkin_general_info"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "W"
    },
    {
+    "area": "Al Kifaf",
+    "code": "",
+    "days": "mon-sat",
+    "free_on_sunday": "yes",
+    "hours": "08:00-22:00",
     "note": "Premium.",
-    "place": "a central district",
     "sources": [
-     "parkin_zones_page"
+     "parkin_zones_page",
+     "parkin_general_info"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "WP"
    },
    {
+    "area": "Trade Centre First and Second, Zaabeel Second",
+    "code": "",
+    "days": "mon-sat",
+    "free_on_sunday": "yes",
+    "hours": "08:00-22:00",
     "note": "On the days of the listed events the fee in the schedule is AED 25 an hour before VAT; on other days the zone is charged as premium street parking.",
-    "place": "car parks beside the exhibition centre",
     "sources": [
-     "parkin_zones_page"
+     "parkin_zones_page",
+     "parkin_general_info",
+     "ecr_46_2025"
     ],
     "url": "https://www.parkin.ae/parking-information",
     "zone": "X"
@@ -2789,9 +3145,12 @@
    }
   ],
   "vat": {
-   "note": "The operator shows every fare as the fee of the schedule plus 5% VAT. No page read says since when VAT has been added, so the functions add it on every day they answer for and return the fee before VAT beside it.",
+   "from": "2026-06-01",
+   "note": "Added to the fee of the schedule from 1 June 2026. Before that day the driver paid the fee alone: the operator settled the tax for earlier months with the authorities and did not charge it to drivers.",
    "rate": 0.05,
    "sources": [
+    "parkin_results_q2_2026",
+    "parkin_press_vat_2026",
     "parkin_zones_page"
    ]
   },
@@ -3889,6 +4248,42 @@
    "title": "Executive Council Resolution No. (5) of 2016 Regulating Car Parks in the Emirate of Dubai",
    "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2016/Executive%20Council%20Resolution%20No.%20(5)%20of%202016.pdf"
   },
+  "emirates247_2026_11_12": {
+   "checked": "2026-12-24",
+   "date": "2026-11-12",
+   "publisher": "Emirates 24|7 (Dubai Media)",
+   "read": "script",
+   "terms": "No reuse clause for news text found; facts stated, page linked.",
+   "title": "Parkin introduces paid parking in Al Furjan",
+   "url": "https://www.emirates247.com/uae/parkin-introduces-paid-parking-in-al-furjan-rates-start-at-aed-672-monthly/7705"
+  },
+  "gulfbusiness_2026_10_26": {
+   "checked": "2026-12-24",
+   "date": "2026-10-26",
+   "publisher": "Gulf Business",
+   "read": "browser",
+   "terms": "No reuse clause for news text found; facts stated, page linked.",
+   "title": "Paid public parking in Warsan Industrial and Dubai Islands",
+   "url": "https://gulfbusiness.com/en/2026/infrastructure/dubai-introduces-paid-public-parking-in-warsan-industrial-and-dubai-islands-new-rates-revealed/"
+  },
+  "gulfnews_2026_01_06": {
+   "checked": "2026-12-24",
+   "date": "2026-01-06",
+   "publisher": "Gulf News",
+   "read": "script",
+   "terms": "No reuse clause for news text found; facts stated, page linked.",
+   "title": "Parkin announces paid parking in International City",
+   "url": "https://gulfnews.com/uae/transport/parkin-officially-announces-international-city-paid-parking-fees-timings-tariffs-and-permits-1.500400054"
+  },
+  "gulfnews_2026_12_12": {
+   "checked": "2026-12-24",
+   "date": "2026-12-12",
+   "publisher": "Gulf News",
+   "read": "script",
+   "terms": "No reuse clause for news text found; facts stated, page linked.",
+   "title": "Paid parking in Jumeirah Village Triangle from 15 December 2026",
+   "url": "https://gulfnews.com/living-in-uae/transport/dubai-introduces-paid-parking-in-jumeirah-village-triangle-from-december-15-1.500781293"
+  },
   "law_12_2022": {
    "checked": "2026-12-23",
    "date": "2022-06-10",
@@ -3925,6 +4320,15 @@
    "title": "Law No. (30) of 2023 Establishing Parkin Company",
    "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2023/Law%20No.%20(30)%20of%202023%20Establishing%20Parkin%20Company.pdf"
   },
+  "national_2026_11_07": {
+   "checked": "2026-12-24",
+   "date": "2026-11-07",
+   "publisher": "The National",
+   "read": "script",
+   "terms": "No reuse clause for news text found; facts stated, page linked.",
+   "title": "Paid parking in Jebel Ali Industrial and Al Furjan",
+   "url": "https://www.thenationalnews.com/news/uae/2026/11/07/paid-parking-dubai-jebel-ali-industrial-al-furjan-parkin/"
+  },
   "parkin_fines_page": {
    "checked": "2026-12-23",
    "publisher": "Parkin Company PJSC",
@@ -3932,6 +4336,14 @@
    "terms": "No copying, no summaries; linked for checking only.",
    "title": "Fines",
    "url": "https://www.parkin.ae/fines"
+  },
+  "parkin_general_info": {
+   "checked": "2026-12-24",
+   "publisher": "Parkin Company PJSC",
+   "read": "script",
+   "terms": "No copying, no summaries. Read once a month to compare hours, days and fees with these tables; nothing of the page is kept.",
+   "title": "General parking information: the zone table as plain text",
+   "url": "https://cms.parkin.ae/en/general-parking-information"
   },
   "parkin_news_2025_03_26": {
    "checked": "2026-12-23",
@@ -3942,6 +4354,15 @@
    "title": "Variable parking tariff policy to take effect on 4 April 2025",
    "url": "https://www.parkin.ae/news/variable-parking-tariff-policy-take-effect-4-april-2025"
   },
+  "parkin_news_mirdif_2025": {
+   "checked": "2026-12-24",
+   "date": "2025-05",
+   "publisher": "Parkin Company PJSC",
+   "read": "browser",
+   "terms": "News section may be reproduced for editorial purposes; facts stated in our words.",
+   "title": "Public parking zones in Mirdif from 26 May 2025",
+   "url": "https://www.parkin.ae/news/parkin-introduces-public-parking-zones-mirdif-effective-26-may-2025"
+  },
   "parkin_news_mosques_2025": {
    "checked": "2026-12-23",
    "date": "2025-07-31",
@@ -3950,6 +4371,15 @@
    "terms": "News section may be reproduced for editorial purposes; facts stated in our words.",
    "title": "Parkin and IACAD partnership on parking around mosques",
    "url": "https://www.parkin.ae/news/iacad-and-parkin-sign-first-its-kind-partnership-organise-smart-parking-around-mosques-and-enhance"
+  },
+  "parkin_press_vat_2026": {
+   "checked": "2026-12-24",
+   "date": "2026-05-22",
+   "publisher": "Parkin Company PJSC, carried by Zawya",
+   "read": "script",
+   "terms": "No reuse clause for news text found; facts stated, page linked.",
+   "title": "Parkin press release: parking tariffs and VAT from 1 June 2026",
+   "url": "https://www.zawya.com/en/press-release/companies-news/parkin-aligns-parking-tariffs-with-uae-vat-requirements-effective-june-2026-337732"
   },
   "parkin_results_q2_2025": {
    "checked": "2026-12-23",
@@ -3960,8 +4390,17 @@
    "title": "Second quarter 2025 results",
    "url": "https://cms.parkin.ae/sites/default/files/2025-08/Q2%202025%20Combined%20ENG.pdf"
   },
+  "parkin_results_q2_2026": {
+   "checked": "2026-12-24",
+   "date": "2026-08-13",
+   "publisher": "Parkin Company PJSC",
+   "read": "pdf",
+   "terms": "No copying, no summaries; linked for checking only.",
+   "title": "Second quarter 2026 results and interim financial statements (note 32 on VAT)",
+   "url": "https://cms.parkin.ae/sites/default/files/2026-08/Parkin%20Q2%202026%20DFM%20+%20FS%20%5B13%20Aug%202026%5D%20ENG.pdf"
+  },
   "parkin_subscriptions_page": {
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "publisher": "Parkin Company PJSC",
    "read": "browser",
    "terms": "No copying, no summaries; linked for checking only.",
@@ -3977,7 +4416,7 @@
    "url": "https://www.parkin.ae/variable-parking-tariff"
   },
   "parkin_zones_page": {
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "publisher": "Parkin Company PJSC",
    "read": "browser",
    "terms": "No copying, no summaries; linked for checking only.",
@@ -4230,5 +4669,5 @@
    "url": "https://www.wam.ae/en/article/bysbidd-breaking-wednesday-first-day-ramadan-uae"
   }
  },
- "version": "1.0.0"
+ "version": "1.1.0"
 }

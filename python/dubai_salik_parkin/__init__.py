@@ -12,7 +12,7 @@ import datetime as _dt
 import json
 import os
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 __all__ = [
     "data", "salik_toll", "salik_trip", "salik_period", "is_ramadan", "gates", "parking_zone", "parking_fee",
     "parking_day", "commute_month", "DAYS",
@@ -202,10 +202,10 @@ def parking_zone(zone):
     for z in data["parking"]["zones"]:
         if z["zone"] == letters:
             return z
-    for z in data["parking"]["special_zones"]:
-        if z["zone"] == letters:
-            raise ValueError("zone %s (%s) has its own fares, listed only on the operator's page: %s"
-                             % (letters, z["place"], z["url"]))
+    special = [z for z in data["parking"]["special_zones"] if z["zone"] == letters]
+    if special:
+        raise ValueError("zone %s (%s) has its own fares and hours, listed only on the operator's page: %s"
+                         % (letters, "; ".join(z["area"] for z in special), special[0]["url"]))
     raise ValueError("unknown parking zone: %r" % (zone,))
 
 
@@ -223,9 +223,19 @@ def _steps(zone):
     return steps, day
 
 
-def _money(fils):
-    vat = _vat_fils(fils, data["parking"]["vat"]["rate"])
+def _money(fils, day):
+    """The fee with the VAT of that day: none before 1 June 2026, 5% from then on."""
+    rule = data["parking"]["vat"]
+    vat = _vat_fils(fils, rule["rate"]) if day.isoformat() >= rule["from"] else 0
     return {"aed": _aed(fils), "vat": _aed(vat), "total": _aed(fils + vat)}
+
+
+def _schedule_day(on):
+    day = _date(on) if on else _date(data["checked"])
+    first = data["parking"]["hours"]["from"]
+    if day.isoformat() < first:
+        raise ValueError("the fees and hours here apply from %s; earlier fees are in the tariff history table" % first)
+    return day
 
 
 def _hours_table(day, ramadan):
@@ -240,16 +250,18 @@ def _is_peak(table, t):
     return False
 
 
-def parking_fee(zone, hours, peak=False):
+def parking_fee(zone, hours, peak=False, on=None):
     """Fare of one ticket of a listed length: {'aed' (as the fee schedule states it), 'vat', 'total'}.
 
     Only the lengths in data/parkin_tariffs.csv are answered; others raise ValueError (see parking_day for a
-    stay given by its arrival and leaving times).
+    stay given by its arrival and leaving times). `on` is the day of the ticket (default: the day the data was
+    checked); VAT is added from 1 June 2026. Days before the present fee schedule (4 April 2025) raise ValueError.
     """
     z = parking_zone(zone)
+    day = _schedule_day(on)
     for r in data["parking"]["tariffs"]:
         if r["zone"] == z["zone"] and abs(r["hours"] - float(hours)) < 1e-9:
-            return _money(int(round((r["peak_aed"] if peak else r["off_peak_aed"]) * 100)))
+            return _money(int(round((r["peak_aed"] if peak else r["off_peak_aed"]) * 100)), day)
     raise ValueError("no %g-hour ticket is listed for zone %s" % (float(hours), z["zone"]))
 
 
@@ -261,14 +273,11 @@ def parking_day(zone, arrive, leave, on=None, holidays=(), ramadan=None):
     hours (a half-hour ticket exists on some streets) and priced by the steps of the fee schedule; an hour that
     starts inside peak hours takes the peak step. A stay longer than the longest ticket is priced as a new ticket:
     on a street it is flagged `over_max` (the maximum stay is four hours in a row), in a plot the day ticket is
-    used as soon as it is cheaper. Days before the present fee schedule (4 April 2025) raise ValueError.
+    used as soon as it is cheaper. VAT is added from 1 June 2026. Days before the present fee schedule (4 April 2025) raise ValueError.
     Returns {'aed', 'vat', 'total', 'paid_hours', 'peak_hours', 'day_ticket', 'over_max', 'ramadan'}.
     """
     z = parking_zone(zone)
-    day = _date(on) if on else _date(data["checked"])
-    first = data["parking"]["hours"]["from"]
-    if day.isoformat() < first:
-        raise ValueError("the fees and hours here apply from %s; earlier fees are in the tariff history table" % first)
+    day = _schedule_day(on)
     hol = set(_date(h).isoformat() for h in holidays)
     table, ram = _hours_table(day, ramadan)
     a, b = _minutes(arrive), _minutes(leave)
@@ -282,7 +291,7 @@ def parking_day(zone, arrive, leave, on=None, holidays=(), ramadan=None):
         fils = hours * steps[1][0]
         if day_ticket and fils >= day_ticket[0]:
             fils, out["day_ticket"] = day_ticket[0], True
-        out.update(_money(fils), paid_hours=hours)
+        out.update(_money(fils, day), paid_hours=hours)
         return out
     if DAYS[day.weekday()] in data["parking"]["hours"]["free_days"] or day.isoformat() in hol:
         return out
@@ -309,7 +318,7 @@ def parking_day(zone, arrive, leave, on=None, holidays=(), ramadan=None):
             peaks += 1 if peak else 0
     if day_ticket and fils > day_ticket[1 if peaks else 0]:
         fils, out["day_ticket"] = day_ticket[1 if peaks else 0], True
-    out.update(_money(fils), paid_hours=paid, peak_hours=peaks)
+    out.update(_money(fils, day), paid_hours=paid, peak_hours=peaks)
     return out
 
 

@@ -29,7 +29,7 @@ class Golden(unittest.TestCase):
                 elif fn == "salik_trip":
                     got = dsp.salik_trip(a["legs"], a.get("ramadan"), a.get("holiday_or_event", False))
                 elif fn == "parking_fee":
-                    got = dsp.parking_fee(a["zone"], a["hours"], a.get("peak", False))
+                    got = dsp.parking_fee(a["zone"], a["hours"], a.get("peak", False), a.get("on"))
                 elif fn == "parking_day":
                     got = dsp.parking_day(a["zone"], a["arrive"], a["leave"], on=a.get("on"),
                                           holidays=a.get("holidays", ()), ramadan=a.get("ramadan"))
@@ -98,6 +98,44 @@ class Rules(unittest.TestCase):
         with self.assertRaises(ValueError) as e:
             dsp.parking_zone(z["zone"])
         self.assertIn("https://", str(e.exception))
+
+    def test_vat_on_parking_has_a_first_day(self):
+        self.assertEqual(dsp.data["parking"]["vat"]["from"], "2026-06-01")
+        dates = {e["date"] for e in dsp.data["parking"]["history"] if "VAT" in e["event"]}
+        self.assertEqual(dates, {"2026-06-01"})
+        toll = [p["from"] for p in dsp.data["salik"]["periods"] if p["vat"]]
+        self.assertEqual(toll, ["2026-06-01"])
+
+    def test_fee_before_the_schedule_is_refused(self):
+        with self.assertRaises(ValueError):
+            dsp.parking_fee("A", 1, on="2025-04-03")
+
+    def test_special_zones_say_where_and_when(self):
+        zones = dsp.data["parking"]["special_zones"]
+        for z in zones:
+            self.assertTrue(z["area"], z["zone"])
+            self.assertNotRegex(z["area"], r"master community|central districts?$|older districts|industrial area$", z["zone"])
+            self.assertIn(z["free_on_sunday"], ("yes", "no", ""), z["zone"])
+            self.assertEqual(z["free_on_sunday"], {"mon-sat": "yes", "every day": "no", "": ""}[z["days"]], z["area"])
+            if not z["days"]:
+                self.assertIn("sign decides", z["note"], z["area"])
+        letters = {z["zone"] for z in zones}
+        self.assertLessEqual({"GP", "Q", "P", "TR"}, letters)
+        for z in zones:
+            if z["zone"] in ("GP", "Q", "P"):
+                self.assertTrue(z["hours"], z["area"])
+
+    def test_sunday_answer_names_the_exceptions(self):
+        """Every place that says parking is free on Sundays must also name the zones where it is not."""
+        paid = {z["zone"] for z in dsp.data["parking"]["special_zones"] if z["free_on_sunday"] == "no"}
+        self.assertEqual(paid, {"G", "GP", "M", "MP", "N", "V", "W"})
+        for name in ("README.md", "FACTS.md", "llms.txt"):
+            with open(os.path.join(ROOT, name), encoding="utf-8") as f:
+                blocks = [b for b in f.read().replace("\n  ", " ").split("\n") if "free on Sunday" in b]
+            self.assertTrue(blocks, name)
+            text = " ".join(blocks)
+            for word in ("W", "N", "V", "M and MP", "Business Bay", "Dubai Islands"):
+                self.assertRegex(text, r"\b%s\b" % word, "%s does not name %s" % (name, word))
 
     def test_month_adds_up(self):
         r = dsp.commute_month("2026-11", {"time": "08:00", "gates": ["Al Barsha"]},

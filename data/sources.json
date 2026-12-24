@@ -89,6 +89,42 @@
   "title": "Executive Council Resolution No. (5) of 2016 Regulating Car Parks in the Emirate of Dubai",
   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2016/Executive%20Council%20Resolution%20No.%20(5)%20of%202016.pdf"
  },
+ "emirates247_2026_11_12": {
+  "checked": "2026-12-24",
+  "date": "2026-11-12",
+  "publisher": "Emirates 24|7 (Dubai Media)",
+  "read": "script",
+  "terms": "No reuse clause for news text found; facts stated, page linked.",
+  "title": "Parkin introduces paid parking in Al Furjan",
+  "url": "https://www.emirates247.com/uae/parkin-introduces-paid-parking-in-al-furjan-rates-start-at-aed-672-monthly/7705"
+ },
+ "gulfbusiness_2026_10_26": {
+  "checked": "2026-12-24",
+  "date": "2026-10-26",
+  "publisher": "Gulf Business",
+  "read": "browser",
+  "terms": "No reuse clause for news text found; facts stated, page linked.",
+  "title": "Paid public parking in Warsan Industrial and Dubai Islands",
+  "url": "https://gulfbusiness.com/en/2026/infrastructure/dubai-introduces-paid-public-parking-in-warsan-industrial-and-dubai-islands-new-rates-revealed/"
+ },
+ "gulfnews_2026_01_06": {
+  "checked": "2026-12-24",
+  "date": "2026-01-06",
+  "publisher": "Gulf News",
+  "read": "script",
+  "terms": "No reuse clause for news text found; facts stated, page linked.",
+  "title": "Parkin announces paid parking in International City",
+  "url": "https://gulfnews.com/uae/transport/parkin-officially-announces-international-city-paid-parking-fees-timings-tariffs-and-permits-1.500400054"
+ },
+ "gulfnews_2026_12_12": {
+  "checked": "2026-12-24",
+  "date": "2026-12-12",
+  "publisher": "Gulf News",
+  "read": "script",
+  "terms": "No reuse clause for news text found; facts stated, page linked.",
+  "title": "Paid parking in Jumeirah Village Triangle from 15 December 2026",
+  "url": "https://gulfnews.com/living-in-uae/transport/dubai-introduces-paid-parking-in-jumeirah-village-triangle-from-december-15-1.500781293"
+ },
  "law_12_2022": {
   "checked": "2026-12-23",
   "date": "2022-06-10",
@@ -125,6 +161,15 @@
   "title": "Law No. (30) of 2023 Establishing Parkin Company",
   "url": "https://dlp.dubai.gov.ae/Legislation%20Reference/2023/Law%20No.%20(30)%20of%202023%20Establishing%20Parkin%20Company.pdf"
  },
+ "national_2026_11_07": {
+  "checked": "2026-12-24",
+  "date": "2026-11-07",
+  "publisher": "The National",
+  "read": "script",
+  "terms": "No reuse clause for news text found; facts stated, page linked.",
+  "title": "Paid parking in Jebel Ali Industrial and Al Furjan",
+  "url": "https://www.thenationalnews.com/news/uae/2026/11/07/paid-parking-dubai-jebel-ali-industrial-al-furjan-parkin/"
+ },
  "parkin_fines_page": {
   "checked": "2026-12-23",
   "publisher": "Parkin Company PJSC",
@@ -132,6 +177,14 @@
   "terms": "No copying, no summaries; linked for checking only.",
   "title": "Fines",
   "url": "https://www.parkin.ae/fines"
+ },
+ "parkin_general_info": {
+  "checked": "2026-12-24",
+  "publisher": "Parkin Company PJSC",
+  "read": "script",
+  "terms": "No copying, no summaries. Read once a month to compare hours, days and fees with these tables; nothing of the page is kept.",
+  "title": "General parking information: the zone table as plain text",
+  "url": "https://cms.parkin.ae/en/general-parking-information"
  },
  "parkin_news_2025_03_26": {
   "checked": "2026-12-23",
@@ -142,6 +195,15 @@
   "title": "Variable parking tariff policy to take effect on 4 April 2025",
   "url": "https://www.parkin.ae/news/variable-parking-tariff-policy-take-effect-4-april-2025"
  },
+ "parkin_news_mirdif_2025": {
+  "checked": "2026-12-24",
+  "date": "2025-05",
+  "publisher": "Parkin Company PJSC",
+  "read": "browser",
+  "terms": "News section may be reproduced for editorial purposes; facts stated in our words.",
+  "title": "Public parking zones in Mirdif from 26 May 2025",
+  "url": "https://www.parkin.ae/news/parkin-introduces-public-parking-zones-mirdif-effective-26-may-2025"
+ },
  "parkin_news_mosques_2025": {
   "checked": "2026-12-23",
   "date": "2025-07-31",
@@ -150,6 +212,15 @@
   "terms": "News section may be reproduced for editorial purposes; facts stated in our words.",
   "title": "Parkin and IACAD partnership on parking around mosques",
   "url": "https://www.parkin.ae/news/iacad-and-parkin-sign-first-its-kind-partnership-organise-smart-parking-around-mosques-and-enhance"
+ },
+ "parkin_press_vat_2026": {
+  "checked": "2026-12-24",
+  "date": "2026-05-22",
+  "publisher": "Parkin Company PJSC, carried by Zawya",
+  "read": "script",
+  "terms": "No reuse clause for news text found; facts stated, page linked.",
+  "title": "Parkin press release: parking tariffs and VAT from 1 June 2026",
+  "url": "https://www.zawya.com/en/press-release/companies-news/parkin-aligns-parking-tariffs-with-uae-vat-requirements-effective-june-2026-337732"
  },
  "parkin_results_q2_2025": {
   "checked": "2026-12-23",
@@ -160,8 +231,17 @@
   "title": "Second quarter 2025 results",
   "url": "https://cms.parkin.ae/sites/default/files/2025-08/Q2%202025%20Combined%20ENG.pdf"
  },
+ "parkin_results_q2_2026": {
+  "checked": "2026-12-24",
+  "date": "2026-08-13",
+  "publisher": "Parkin Company PJSC",
+  "read": "pdf",
+  "terms": "No copying, no summaries; linked for checking only.",
+  "title": "Second quarter 2026 results and interim financial statements (note 32 on VAT)",
+  "url": "https://cms.parkin.ae/sites/default/files/2026-08/Parkin%20Q2%202026%20DFM%20+%20FS%20%5B13%20Aug%202026%5D%20ENG.pdf"
+ },
  "parkin_subscriptions_page": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "publisher": "Parkin Company PJSC",
   "read": "browser",
   "terms": "No copying, no summaries; linked for checking only.",
@@ -177,7 +257,7 @@
   "url": "https://www.parkin.ae/variable-parking-tariff"
  },
  "parkin_zones_page": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-24",
   "publisher": "Parkin Company PJSC",
   "read": "browser",
   "terms": "No copying, no summaries; linked for checking only.",

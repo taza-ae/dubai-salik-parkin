@@ -7,11 +7,12 @@
   </a>
 </p>
 
-# dubai-salik-parkin: Dubai road tolls and public parking as cited data
+# dubai-salik-parkin: Salik toll gates, tariffs and Dubai parking zones as cited data
 
-Every Salik toll gate with its opening date, every toll tariff since 2007 hour by hour, the public parking fees, hours,
-permits and fines, and one function that adds them up: what a commute costs in a month. Python and JavaScript, no
-dependencies, the same answers in both. Every figure names the law or announcement it comes from.
+The Salik gates list with opening dates, Salik peak hours and every toll tariff since 2007, Dubai parking zones and fees
+by sign letter (A, B, C, D, their premium forms and the special zones), paid hours, permits and fines, and one function
+that adds them up: what a commute costs in a month. Python and JavaScript, no dependencies, the same answers in both.
+Every figure names the law or announcement it comes from.
 
 <!-- gen:headline -->
 **The same drive to work, two toll gates each way at peak hours, cost AED 336 in November 2024, AED 480 in November 2025 and AED 529.20 in November 2026.** Per working day that is AED 16.00, then 24.00, then 25.20: [variable pricing from 31 January 2025](https://www.salik.ae/en/news/salik-announces-implementation-of-variable-toll-pricing-effective-january-31-2025), then [5% VAT from 1 June 2026](https://www.salik.ae/en/news/Salik-to-Apply-VAT-on-Toll-Tariffs-Starting-1-June-2026).
@@ -39,7 +40,7 @@ The same drive with a car parked at work, worked out by the library:
 | + one-month permit for plots (AED 250 + 5%) | 504 | 25.20 | 262.50 | **791.70** | 37.70 |
 <!-- /gen:sample -->
 
-Nine hours on the street is longer than one ticket allows, so the library flags it: a plot, a permit or a private car
+Nine hours on the street is longer than one ticket allows, so the library flags it. A plot, a permit or a private car
 park is the usual answer.
 
 ## The price of an hour
@@ -88,11 +89,12 @@ Days off and public holidays are passed in (`holidays`, `leave_days`), because t
 | [`data/salik_history.csv`](data/salik_history.csv) | What changed in the toll system, and when |
 | [`data/salik_violations.csv`](data/salik_violations.csv), [`data/salik_fees.csv`](data/salik_fees.csv) | Fines with their grace periods; the tag and its fees |
 | [`data/parkin_zones.csv`](data/parkin_zones.csv), [`data/parkin_tariffs.csv`](data/parkin_tariffs.csv) | The nine standard zone types and the fee for every ticket length, off-peak and peak |
-| [`data/parkin_rules.json`](data/parkin_rules.json) | Paid hours, peak hours, free days, longest stays, normal and Ramadan |
-| [`data/parkin_special_zones.csv`](data/parkin_special_zones.csv) | The other zone letters on signs: what kind of place each is for, with a link to the operator's fares |
+| [`data/parkin_rules.json`](data/parkin_rules.json) | Paid hours, peak hours, free days, longest stays, normal and Ramadan; the first day of VAT |
+| [`data/parkin_special_zones.csv`](data/parkin_special_zones.csv) | The other zone letters on signs: areas, area codes, paid hours, whether Sunday is free, and a link to the operator's fares |
 | [`data/parkin_tariff_history.csv`](data/parkin_tariff_history.csv), [`data/parkin_history.csv`](data/parkin_history.csv) | The fee schedules of 2016, 2020 and 2025, and the events between them |
 | [`data/parkin_fines.csv`](data/parkin_fines.csv), [`data/parkin_subscriptions.csv`](data/parkin_subscriptions.csv) | Parking fines and season permits |
 | [`data/ramadan.csv`](data/ramadan.csv) | First and last day of Ramadan as announced |
+| [`data/last_check.json`](data/last_check.json), [`data/hand_checks.csv`](data/hand_checks.csv) | When the operators' pages were last compared with these tables, and what came of it |
 | [`data.json`](data.json) | All of it in one file, as the libraries read it |
 
 Columns are explained in [`DATA-DICTIONARY.md`](DATA-DICTIONARY.md); each record carries the ids of its sources, and
@@ -117,7 +119,8 @@ Columns are explained in [`DATA-DICTIONARY.md`](DATA-DICTIONARY.md); each record
 
 ### Parking zones
 
-Fees in AED before 5% VAT. "At peak" is 8 to 10 am and 4 to 8 pm.
+Fees in AED before 5% VAT, which is added since 1 June 2026. "At peak" is 8 to 10 am and 4 to 8 pm. These nine are paid
+from 8 am to 10 pm, Monday to Saturday; multi-storey car parks every day.
 
 <!-- gen:zones -->
 | Zone | What it is | 1 hour | 1 hour at peak | 4 hours | 24 hours |
@@ -133,6 +136,37 @@ Fees in AED before 5% VAT. "At peak" is 8 to 10 am and 4 to 8 pm.
 | MS | Multi-storey car parks | 5 | 5 | no ticket | 40 |
 <!-- /gen:zones -->
 
+Other letters mark special zones, and they keep their own hours. Several charge on Sundays too:
+
+<!-- gen:special -->
+| Letters | Area | Sign code | Paid hours | Free on Sunday |
+|---|---|---|---|---|
+| E, I, J, K, L | Jumeirah Lakes Towers |  | 08:00 to 22:00 | yes |
+| F | Dubai Knowledge Park, Dubai Media City, Dubai Internet City |  | 08:00 to 22:00 | yes |
+| G | Dubai Hills | 631G | 08:00 to 22:00 | yes |
+| G | Dubai Islands | 101G | round the clock | **no** |
+| GP | Burj Khalifa district, Dubai Healthcare City |  | 08:00 to 22:00 | yes |
+| GP | Business Bay |  | 08:00 to midnight | **no** |
+| H | Damac Hills | 676H | 08:00 to 22:00 | yes |
+| M | Car parks around mosques |  | round the clock | **no** |
+| MP | Car parks around mosques, premium |  | round the clock | **no** |
+| N | Al Quoz Industrial Second |  | round the clock | **no** |
+| P | Al Furjan | 591P | 08:00 to midnight | see the sign |
+| Q | International City | 621Q | 08:00 to midnight | yes |
+| S | Dubai Sports City | 682S | 08:00 to 22:00 | yes |
+| T | Dubai Studio City | 675T | 08:00 to 22:00 | yes |
+| T | Dubai Outsource City | 812T | 08:00 to 22:00 | yes |
+| T | Jumeirah Village Triangle | 684T | 08:00 to 22:00 | yes |
+| T | Warsan Industrial | 622T | 08:00 to 22:00 | see the sign |
+| T | Jebel Ali Industrial | 599T | 08:00 to 22:00 | see the sign |
+| V | Fruit and Vegetable Market, Al Aweer | 614V | round the clock | **no** |
+| W | Al Karama, Al Qusais First, Madinat Dubai Al Melaheyah |  | round the clock | **no** |
+| WP | Al Kifaf |  | 08:00 to 22:00 | yes |
+| X | Trade Centre First and Second, Zaabeel Second |  | 08:00 to 22:00 | yes |
+
+The operator's pages also give codes, without hours, for Dubai International Academic City (812F), Dubai Production City (685F), Dubai Science Park (672F), Dubai Maritime City (321F), Dubai Maritime City (321S), Madinat Badr (261T) and Jumeirah Village Triangle, villa areas (684TR): read the sign there.
+<!-- /gen:special -->
+
 ## How it is worked out
 
 - **Tolls** follow the gate, the minute and the day: the band the crossing falls in, the Sunday rate, the Ramadan
@@ -140,6 +174,7 @@ Fees in AED before 5% VAT. "At peak" is 8 to 10 am and 4 to 8 pm.
   1 June 2026, added to each toll.
 - **Parking** follows the fee schedule of [Executive Council Resolution No. 46 of 2025](https://dlp.dubai.gov.ae/Legislation%20Reference/2025/Executive%20Council%20Resolution%20No.%20(46)%20of%202025%20Regulating%20Car%20Parks.pdf).
   Each started hour is priced at the rate in force when it starts; in a plot the 24-hour fee is used when it is cheaper.
+  5% VAT is added from 1 June 2026, the day the [operator began to charge it](https://cms.parkin.ae/sites/default/files/2026-08/Parkin%20Q2%202026%20DFM%20+%20FS%20%5B13%20Aug%202026%5D%20ENG.pdf) (note 32).
 - **A month** is your working days, less holidays and leave, each priced on its own date, so a month in which a tariff
   changed is split on the right day.
 - Money is counted in whole fils, so sums never drift.
@@ -151,7 +186,7 @@ python3 tools/build.py --check && python3 -m unittest discover -s python/tests
 cd js && npm test
 ```
 
-81 cases worked out by hand from the sources, each with its reason ([`tests/golden.json`](tests/golden.json)), and 1,220
+90 cases worked out by hand from the sources, each with its reason ([`tests/golden.json`](tests/golden.json)), and 1,220
 generated ones ([`tests/vectors.json`](tests/vectors.json)) that both languages must answer alike.
 
 ## What it does not do, on purpose
@@ -164,8 +199,11 @@ generated ones ([`tests/vectors.json`](tests/vectors.json)) that both languages 
 
 - It is an estimate, not a bill. Salik and Parkin decide what is charged.
 - How a ticket that runs from an off-peak into a peak hour is priced is not spelled out in the schedule; the rule above is our reading.
-- VAT is applied to parking for the whole period the library covers, from 4 April 2025. The first day of VAT on parking
-  was not found in an official text.
+- Parking is priced from 4 April 2025, the day the present tariff was applied; the library refuses earlier dates.
+- Special zones are described, not priced. Where the operator's pages do not give the hours or days of a zone, the table
+  leaves them empty.
+- The operator's page now calls the day ticket of a plot "14 Hours", the length of a paid day; the resolution says 24
+  hours. The fee is the same, and the tables keep the resolution's wording.
 - Ramadan parking peak hours come from a resolution issued on 18 May 2026, after that year's Ramadan. The resolution
   charges the evening to midnight; one operator page shortens it to 10 pm. The resolution is followed.
 - Ramadan dates are included for 2025 and 2026. For later years pass `ramadan=True` or `False`.
@@ -177,10 +215,17 @@ generated ones ([`tests/vectors.json`](tests/vectors.json)) that both languages 
 **How much is Salik now?** AED 6 from 6 to 10 am and 4 to 8 pm, AED 4 at other paid hours, free from 1 to 6 am; AED 4 at
 every paid hour on Sundays. Since 1 June 2026 add 5% VAT: 6.30 and 4.20.
 
-**Is parking free on Sunday?** Yes, on streets and in plots, and on public holidays. Multi-storey car parks charge every day.
+**Is parking free on Sunday?** Yes, on streets and in plots with the standard letters, and on public holidays;
+multi-storey car parks charge every day.
+
+Not free on Sunday: zones W (Al Karama, Al Qusais First, Madinat Dubai Al Melaheyah), N (Al Quoz Industrial Second), V (Al Aweer market), M and MP (around mosques), GP in Business Bay and G on Dubai Islands.
 
 **What do the letters on parking signs mean?** A and C are streets, B and D are plots; A and B are the dearer category.
-A second letter P marks a premium space, which costs more at peak hours.
+A second letter P marks a premium space, which costs more at peak hours. The other letters belong to particular areas:
+[the list is above](#parking-zones).
+
+**Is there VAT on parking?** Since 1 June 2026, yes: 5% on top of an unchanged fee, so AED 4 became 4.20. Before that day
+the driver paid the fee alone.
 
 **Do electric cars pay Salik?** Yes. Only the tag itself is free for them.
 
@@ -194,7 +239,7 @@ hour in one direction.
   author  = {{Taza}},
   title   = {dubai-salik-parkin: Dubai road tolls and public parking as cited data},
   url     = {https://github.com/taza-ae/dubai-salik-parkin},
-  version = {1.0.0}
+  version = {1.1.0}
 }
 ```
 

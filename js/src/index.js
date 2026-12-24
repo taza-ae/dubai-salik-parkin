@@ -5,7 +5,7 @@
 import { data } from "./data.js";
 
 export { data };
-export const version = "1.0.0";
+export const version = "1.1.0";
 export const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 
 // ---------------------------------------------------------------- helpers
@@ -162,9 +162,9 @@ export function parkingZone(zone) {
   const letters = String(zone).toUpperCase().replace(/[^A-Z]/g, "");
   const z = data.parking.zones.find((x) => x.zone === letters);
   if (z) return z;
-  const sp = data.parking.special_zones.find((x) => x.zone === letters);
-  if (sp) {
-    throw new Error(`zone ${letters} (${sp.place}) has its own fares, listed only on the operator's page: ${sp.url}`);
+  const special = data.parking.special_zones.filter((x) => x.zone === letters);
+  if (special.length) {
+    throw new Error(`zone ${letters} (${special.map((x) => x.area).join("; ")}) has its own fares and hours, listed only on the operator's page: ${special[0].url}`);
   }
   throw new Error("unknown parking zone: " + zone);
 }
@@ -182,9 +182,18 @@ function stepsOf(zone) {
   return [steps, day];
 }
 
-function money(f) {
-  const vat = vatFils(f, data.parking.vat.rate);
+// The fee with the VAT of that day: none before 1 June 2026, 5% from then on.
+function money(f, day) {
+  const rule = data.parking.vat;
+  const vat = day >= rule.from ? vatFils(f, rule.rate) : 0;
   return { aed: aed(f), vat: aed(vat), total: aed(f + vat) };
+}
+
+function scheduleDay(on) {
+  const day = on ? isoDay(on) : data.checked;
+  const first = data.parking.hours.from;
+  if (day < first) throw new Error(`the fees and hours here apply from ${first}; earlier fees are in the tariff history table`);
+  return day;
 }
 
 function hoursTable(day, ramadan) {
@@ -194,18 +203,17 @@ function hoursTable(day, ramadan) {
 
 const isPeak = (table, t) => table.peak.some(([a, b]) => minutes(a) <= t && t < minutes(b));
 
-export function parkingFee(zone, hours, { peak = false } = {}) {
+export function parkingFee(zone, hours, { peak = false, on = null } = {}) {
   const z = parkingZone(zone);
+  const day = scheduleDay(on);
   const row = data.parking.tariffs.find((r) => r.zone === z.zone && Math.abs(r.hours - Number(hours)) < 1e-9);
   if (!row) throw new Error(`no ${Number(hours)}-hour ticket is listed for zone ${z.zone}`);
-  return money(fils(peak ? row.peak_aed : row.off_peak_aed));
+  return money(fils(peak ? row.peak_aed : row.off_peak_aed), day);
 }
 
 export function parkingDay(zone, arrive, leave, { on = null, holidays = [], ramadan = null } = {}) {
   const z = parkingZone(zone);
-  const day = on ? isoDay(on) : data.checked;
-  const first = data.parking.hours.from;
-  if (day < first) throw new Error(`the fees and hours here apply from ${first}; earlier fees are in the tariff history table`);
+  const day = scheduleDay(on);
   const hol = new Set(holidays.map(isoDay));
   const [table, ram] = hoursTable(day, ramadan);
   const a = minutes(arrive), b = minutes(leave);
@@ -219,7 +227,7 @@ export function parkingDay(zone, arrive, leave, { on = null, holidays = [], rama
       f = dayTicket[0];
       out.day_ticket = true;
     }
-    return Object.assign(out, money(f), { paid_hours: hours });
+    return Object.assign(out, money(f, day), { paid_hours: hours });
   }
   if (data.parking.hours.free_days.includes(DAYS[weekday(day)]) || hol.has(day)) return out;
   const longest = Math.max(...Object.keys(steps).map(Number).filter((h) => Number.isInteger(h)));
@@ -249,7 +257,7 @@ export function parkingDay(zone, arrive, leave, { on = null, holidays = [], rama
     f = dayTicket[peaks ? 1 : 0];
     out.day_ticket = true;
   }
-  return Object.assign(out, money(f), { paid_hours: paid, peak_hours: peaks });
+  return Object.assign(out, money(f, day), { paid_hours: paid, peak_hours: peaks });
 }
 
 // ---------------------------------------------------------------- a month of commuting
