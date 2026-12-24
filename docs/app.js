@@ -142,9 +142,10 @@ function render() {
   $("s-salik").textContent = fmt(r.salik);
   $("s-vat").textContent = fmt(r.salik_vat);
   $("s-park").textContent = fmt(r.parking);
+  const daysOff = Number($("off").value) || 0;
   const crossings = out.gates.length + back.gates.length;
   $("summary").textContent = r.days
-    ? `${r.days} working days, ${fmt(r.per_day)} AED a day on average. Over a year at this rate: about ${fmt(Math.round(r.total * 12))} AED.`
+    ? `${r.days} working days${daysOff ? "" : ", public holidays not taken off (add them to Days off)"}. ${fmt(r.per_day)} AED a day on average. Over a year at this rate: about ${fmt(Math.round(r.total * 12))} AED.`
     : "No working days in this month with these settings.";
   if (!crossings && mode === "none") $("summary").textContent = "Pick the gates you pass, or a way to park.";
 
@@ -158,7 +159,7 @@ function render() {
     const when = z.always
       ? "charged every hour of every day"
       : `paid ${h.paid.map((x) => x.join(" to ")).join(", ")}, Monday to Saturday; free on Sundays and public holidays`;
-    hint = `Zone ${z.zone}: ${when}. One such day: ${fmt(d.total)} AED with VAT for ${d.paid_hours} paid hour${d.paid_hours === 1 ? "" : "s"}`
+    hint = `Zone ${z.zone}: ${when}. One such day: ${fmt(d.total)} AED ${d.vat ? "with VAT" : "(no VAT before June 2026)"} for ${d.paid_hours} paid hour${d.paid_hours === 1 ? "" : "s"}`
       + (d.peak_hours ? `, ${d.peak_hours} at the peak rate` : "") + (d.day_ticket ? ", the day ticket" : "") + ".";
     if (d.over_max) {
       hint += " This is longer than the longest ticket for a street zone, so the sign's maximum stay may forbid it.";

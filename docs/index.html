@@ -13,6 +13,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
+[hidden]{display:none!important}
 :root{color-scheme:light dark;--bg:#F7F6F2;--card:#FFFFFF;--ink:#0B2233;--soft:#5A6875;--line:#E1DDD3;--field:#FFFFFF;--field-line:#C9C4B8;--sea:#0B2A3F;--sea-2:#12405C;--on-sea:#FFFFFF;--on-sea-soft:#B9CCD8;--accent:#E2552D;--accent-ink:#FFFFFF;--mint:#3FBFA3;--link:#0E5C8A;--warn:#A2440B;--bar:#D6D2C7}
 @media (prefers-color-scheme:dark){:root{--bg:#061826;--card:#0C2536;--ink:#EAF1F5;--soft:#9DB1BF;--line:#1B3A50;--field:#0A1F2E;--field-line:#2B4C63;--sea:#0F3147;--sea-2:#164560;--on-sea:#FFFFFF;--on-sea-soft:#B9CCD8;--accent:#F0693F;--accent-ink:#1A0B05;--mint:#5AD6BA;--link:#7CC4EE;--warn:#F2A46F;--bar:#2B4C63}}
 *{box-sizing:border-box}
@@ -97,7 +98,7 @@ button{font:inherit;border:1px solid var(--field-line);background:var(--field);c
 <h2 id="h-when">Month and working days</h2>
 <div class="row">
   <div><label for="month">Month</label><input id="month" type="month" min="2007-07"></div>
-  <div><label for="off">Days off, leave</label><input id="off" type="number" min="0" max="31" step="1" value="0" inputmode="numeric"></div>
+  <div><label for="off">Days off: holidays, leave</label><input id="off" type="number" min="0" max="31" step="1" value="0" inputmode="numeric"></div>
 </div>
 <div class="gap"><label id="l-days">Days you drive to work</label>
 <div class="chips days" id="days" role="group" aria-labelledby="l-days"></div></div>
