@@ -218,11 +218,15 @@ summary is in [`llms.txt`](llms.txt).
 
 ## More open data from Taza
 
-- [dubai-home-running-costs](https://github.com/taza-ae/dubai-home-running-costs): electricity, water, cooling and the housing fee
-- [uae-fuel-prices](https://github.com/taza-ae/uae-fuel-prices): petrol and diesel for every month since August 2015
-- [dubai-metro](https://github.com/taza-ae/dubai-metro): the other way to work, lines, stations and trips
-- [dubai-rent-and-salary](https://github.com/taza-ae/dubai-rent-and-salary): what a Dubai rent takes from a salary
-- The whole library: [github.com/taza-ae](https://github.com/taza-ae)
+- [Dubai home running costs](https://github.com/taza-ae/dubai-home-running-costs): DEWA tariffs, the housing and
+  sewerage fees, Salik and parking as data, with Python and JavaScript libraries
+- [UAE fuel prices](https://github.com/taza-ae/uae-fuel-prices): petrol and diesel prices for every month since
+  August 2015, each with its source
+- [Dubai Metro and Tram](https://github.com/taza-ae/dubai-metro): lines and stations as GeoJSON, every station name
+  with its dates, monthly trips per station
+- [UAE public holidays, as announced](https://github.com/taza-ae/uae-holidays-announced): the days off as
+  officially declared since 2017, next to the calendar date, for Python and JavaScript
+- [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
 
 Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
 See [rents and sale prices across Dubai](https://taza.ae/dubai/). Taza helps let and sell homes in Dubai.
