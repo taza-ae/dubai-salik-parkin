@@ -69,10 +69,14 @@
   }
  },
  "parkin_special_zones.csv": {
-  "description": "The other zone letters on signs, whose fares stand only on the operator's page (19 rows)",
+  "description": "The other zone letters on signs by area: hours, days and a link to the operator's fares (33 rows)",
   "columns": {
    "zone": "Letters on the sign",
-   "place": "Kind of place the zone is for",
+   "area": "Areas the letter stands for, as the operator names them",
+   "code": "Area code and letter on the sign, where the operator gives it",
+   "hours": "Paid hours as from-to; empty when the operator's pages do not state them",
+   "days": "mon-sat, or every day; empty when not stated",
+   "free_on_sunday": "yes or no; empty when not stated",
    "url": "Operator's page with the fares",
    "sources": "Ids of the sources, separated by spaces; see SOURCES.md",
    "note": "What to know about this record"
@@ -95,7 +99,7 @@
   }
  },
  "parkin_history.csv": {
-  "description": "What changed in public parking (12 rows)",
+  "description": "What changed in public parking (18 rows)",
   "columns": {
    "date": "Date of the event (YYYY-MM-DD); see precision",
    "precision": "day, month or year: how exact the date is",
@@ -164,7 +168,7 @@
   "description": "Toll tariffs since 2007 by hour, day and season"
  },
  "parkin_rules.json": {
-  "description": "Paid hours, peak hours and free days"
+  "description": "Paid hours, peak hours, free days and the first day of VAT"
  },
  "data.json": {
   "description": "All tables in one file"

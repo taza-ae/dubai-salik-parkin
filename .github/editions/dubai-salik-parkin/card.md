@@ -22,14 +22,15 @@ Synced from GitHub release [{{REF}}]({{RELEASE_URL}}).
 | `salik_tariffs.json` | Tolls since 2007: hours, Sundays, Ramadan, VAT, gate pairs, the old daily cap |
 | `salik_history.csv`, `parkin_history.csv` | What changed, and when |
 | `parkin_tariffs.csv`, `parkin_zones.csv` | {{ROWS:data/parkin_tariffs.csv}} fees by zone type and ticket length, off-peak and peak |
+| `parkin_special_zones.csv` | {{ROWS:data/parkin_special_zones.csv}} special zones by area: codes, paid hours, whether Sunday is free |
 | `parkin_fines.csv`, `salik_violations.csv` | Fines |
 | `parkin_subscriptions.csv` | Season permits |
 | `DATA-DICTIONARY.md`, `SOURCES.md` | Columns, sources and their reuse terms |
 
 ## Limits
 
-Amounts are before 5% VAT unless a column says otherwise. No gate coordinates and no parking zone outlines. Fares of
-special zones on developer land stand only on the operator's page, which is linked. This is a reference, not a bill.
+Amounts are before 5% VAT unless a column says otherwise; VAT was added to tolls and parking on 1 June 2026. No gate coordinates and no parking zone outlines. Fares of
+special zones stand only on the operator's page, which is linked. This is a reference, not a bill.
 
 ## Credit
 

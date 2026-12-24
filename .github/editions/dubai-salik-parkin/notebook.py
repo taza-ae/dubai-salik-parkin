@@ -11,7 +11,7 @@ import json
 
 import pandas as pd
 
-RELEASE = "https://raw.githubusercontent.com/taza-ae/dubai-salik-parkin/v1.0.0/data/"
+RELEASE = "https://raw.githubusercontent.com/taza-ae/dubai-salik-parkin/v1.1.0/data/"
 
 
 def path(name):
