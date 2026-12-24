@@ -1,8 +1,8 @@
 {
  "date": "2026-12-24",
  "parkin_zone_table": "agrees",
- "addresses_asked": 49,
- "addresses_answered": 48,
+ "addresses_asked": 50,
+ "addresses_answered": 31,
  "addresses_refusing_programs": 1,
  "salik_pages": "not read by this check, opened in a browser instead",
  "salik_pages_last_opened": "2026-12-23"
