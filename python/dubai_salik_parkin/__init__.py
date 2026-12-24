@@ -12,7 +12,7 @@ import datetime as _dt
 import json
 import os
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 __all__ = [
     "data", "salik_toll", "salik_trip", "salik_period", "is_ramadan", "gates", "parking_zone", "parking_fee",
     "parking_day", "commute_month", "DAYS",

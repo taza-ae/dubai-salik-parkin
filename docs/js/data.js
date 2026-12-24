@@ -4681,5 +4681,5 @@ export const data = {
    "url": "https://www.wam.ae/en/article/bysbidd-breaking-wednesday-first-day-ramadan-uae"
   }
  },
- "version": "1.1.0"
+ "version": "1.1.1"
 };

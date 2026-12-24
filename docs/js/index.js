@@ -5,7 +5,7 @@
 import { data } from "./data.js";
 
 export { data };
-export const version = "1.1.0";
+export const version = "1.1.1";
 export const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 
 // ---------------------------------------------------------------- helpers

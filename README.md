@@ -239,7 +239,7 @@ hour in one direction.
   author  = {{Taza}},
   title   = {dubai-salik-parkin: Dubai road tolls and public parking as cited data},
   url     = {https://github.com/taza-ae/dubai-salik-parkin},
-  version = {1.1.0}
+  version = {1.1.1}
 }
 ```
 
