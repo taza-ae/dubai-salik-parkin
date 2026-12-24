@@ -166,12 +166,12 @@ def sunday_paid():
     """The zones that charge on Sundays, with their areas, from the table."""
     by = {}
     for z in d.data["parking"]["special_zones"]:
-        if z["free_on_sunday"] == "no":
+        if z["free_on_sunday"] == "no" and z["area"] != "Dubai Islands":  # our reading of "24 hours a day": said apart
             by.setdefault(z["zone"], []).append(z["area"])
     shared = {z["zone"] for z in d.data["parking"]["special_zones"] if z["free_on_sunday"] != "no"}
     whole = ["%s (%s)" % (k, v[0]) for k, v in by.items() if k not in shared and k not in ("M", "MP")]
     part = ["%s in %s" % (k, v[0]) for k, v in by.items() if k in shared]
-    return "zones " + ", ".join(whole) + ", M and MP (car parks around mosques), " + " and ".join(part)
+    return "zones " + ", ".join(whole) + ", M and MP (car parks around mosques), and " + " and ".join(part)
 
 
 def sunday(z):
@@ -248,7 +248,8 @@ def main():
         "An hour of street parking in the first category is AED %d; in a premium space at peak hours it is AED %d, before VAT (%s)."
         % (d.parking_fee("A", 1)["aed"], d.parking_fee("AP", 1, peak=True)["aed"], link("Executive Council Resolution No. 46 of 2025", "ecr_46_2025")),
         "Parking in the standard zones A to D is free on Sundays and public holidays, and from 10 pm to 8 am. The free day was Friday until March 2022 (%s)." % link("Executive Council Resolution No. 18 of 2022", "ecr_18_2022"),
-        "Not every zone is free on Sundays: %s charge every day, and so do multi-storey car parks (%s)." % (sunday_paid(), link("Parkin", "parkin_zones_page")),
+        "Not every zone is free on Sundays: %s charge every day, and so do multi-storey car parks (%s). Zone G on Dubai Islands is announced as \"24 hours a day\" (%s): we read that as Sundays too, though Sunday is not named."
+        % (sunday_paid(), link("Parkin", "parkin_zones_page"), link("Khaleej Times", "khaleejtimes_2026_10_25")),
         "5%% VAT is added to parking from 1 June 2026: an hour in zone A costs AED %.2f, and cost AED %.2f until the end of May (%s)."
         % (d.parking_fee("A", 1, on="2026-06-01")["total"], d.parking_fee("A", 1, on="2026-05-30")["total"], link("Parkin, second quarter 2026, note 32", "parkin_results_q2_2026")),
         "Parking without paying: AED %s; staying past the ticket: AED %s; a space for people with disabilities without a permit: AED %s (%s)."

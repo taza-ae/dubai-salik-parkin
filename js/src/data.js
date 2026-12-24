@@ -628,10 +628,11 @@ export const data = {
     "days": "every day",
     "free_on_sunday": "no",
     "hours": "00:00-24:00",
-    "note": "Same letter as Dubai Hills, but charged round the clock.",
+    "note": "Same letter as Dubai Hills, but charged round the clock. That Sundays are charged is our reading of \"24 hours a day\": the sources do not name Sunday, so check the sign.",
     "sources": [
      "parkin_subscriptions_page",
-     "gulfbusiness_2026_10_26"
+     "gulfbusiness_2026_10_26",
+     "khaleejtimes_2026_10_25"
     ],
     "url": "https://www.parkin.ae/subscription-map",
     "zone": "G"
@@ -884,13 +885,14 @@ export const data = {
    {
     "area": "Warsan Industrial",
     "code": "622T",
-    "days": "",
-    "free_on_sunday": "",
+    "days": "mon-sat",
+    "free_on_sunday": "yes",
     "hours": "08:00-22:00",
-    "note": "The days are not stated on the pages read: the sign decides.",
+    "note": "",
     "sources": [
      "parkin_subscriptions_page",
-     "gulfbusiness_2026_10_26"
+     "gulfbusiness_2026_10_26",
+     "khaleejtimes_2026_10_25"
     ],
     "url": "https://www.parkin.ae/subscription-map",
     "zone": "T"
@@ -4284,6 +4286,15 @@ export const data = {
    "terms": "No reuse clause for news text found; facts stated, page linked.",
    "title": "Paid parking in Jumeirah Village Triangle from 15 December 2026",
    "url": "https://gulfnews.com/living-in-uae/transport/dubai-introduces-paid-parking-in-jumeirah-village-triangle-from-december-15-1.500781293"
+  },
+  "khaleejtimes_2026_10_25": {
+   "checked": "2026-12-24",
+   "date": "2026-10-25",
+   "publisher": "Khaleej Times",
+   "read": "script",
+   "terms": "No reuse clause for news text found; facts stated, page linked.",
+   "title": "Paid parking introduced in Warsan Industrial and Dubai Islands",
+   "url": "https://www.khaleejtimes.com/uae/paid-parking-warsan-industrial-dubai-islands-parkin"
   },
   "law_12_2022": {
    "checked": "2026-12-23",

@@ -157,7 +157,7 @@ Other letters mark special zones, and they keep their own hours. Several charge 
 | T | Dubai Studio City | 675T | 08:00 to 22:00 | yes |
 | T | Dubai Outsource City | 812T | 08:00 to 22:00 | yes |
 | T | Jumeirah Village Triangle | 684T | 08:00 to 22:00 | yes |
-| T | Warsan Industrial | 622T | 08:00 to 22:00 | see the sign |
+| T | Warsan Industrial | 622T | 08:00 to 22:00 | yes |
 | T | Jebel Ali Industrial | 599T | 08:00 to 22:00 | see the sign |
 | V | Fruit and Vegetable Market, Al Aweer | 614V | round the clock | **no** |
 | W | Al Karama, Al Qusais First, Madinat Dubai Al Melaheyah |  | round the clock | **no** |
@@ -218,7 +218,7 @@ every paid hour on Sundays. Since 1 June 2026 add 5% VAT: 6.30 and 4.20.
 **Is parking free on Sunday?** Yes, on streets and in plots with the standard letters, and on public holidays;
 multi-storey car parks charge every day.
 
-Not free on Sunday: zones W (Al Karama, Al Qusais First, Madinat Dubai Al Melaheyah), N (Al Quoz Industrial Second), V (Al Aweer market), M and MP (around mosques), GP in Business Bay and G on Dubai Islands.
+Not free on Sunday: zones W (Al Karama, Al Qusais First, Madinat Dubai Al Melaheyah), N (Al Quoz Industrial Second), V (Al Aweer market), M and MP (around mosques), and GP in Business Bay. G on Dubai Islands is announced as "24 hours a day", which we read as Sundays too; the announcements do not name Sunday, so check the sign.
 
 **What do the letters on parking signs mean?** A and C are streets, B and D are plots; A and B are the dearer category.
 A second letter P marks a premium space, which costs more at peak hours. The other letters belong to particular areas:

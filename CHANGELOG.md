@@ -5,7 +5,7 @@
 Corrections:
 
 - VAT on parking starts on 1 June 2026, the day the operator began to charge it. Version 1.0.0 added 5% to every parking fee from 4 April 2025, so parking for dates before June 2026 came out 5% too high.
-- "Free on Sundays" now names its exceptions: zones W, N, V, M, MP, GP in Business Bay and G on Dubai Islands charge on Sundays too.
+- "Free on Sundays" now names its exceptions: zones W, N, V, M, MP and GP in Business Bay charge on Sundays too, and so, as we read "24 hours a day", does G on Dubai Islands.
 
 New:
 

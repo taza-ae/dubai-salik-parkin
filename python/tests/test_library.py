@@ -137,6 +137,12 @@ class Rules(unittest.TestCase):
             for word in ("W", "N", "V", "M and MP", "Business Bay", "Dubai Islands"):
                 self.assertRegex(text, r"\b%s\b" % word, "%s does not name %s" % (name, word))
 
+    def test_sundays_in_the_two_areas_of_october_2026(self):
+        """Warsan Industrial has a published answer; for Dubai Islands the table says that Sunday is our reading."""
+        zones = {z["area"]: z for z in dsp.data["parking"]["special_zones"]}
+        self.assertEqual((zones["Warsan Industrial"]["days"], zones["Warsan Industrial"]["free_on_sunday"]), ("mon-sat", "yes"))
+        self.assertIn("our reading", zones["Dubai Islands"]["note"])
+
     def test_month_adds_up(self):
         r = dsp.commute_month("2026-11", {"time": "08:00", "gates": ["Al Barsha"]},
                               {"time": "18:00", "gates": ["Al Barsha"]},

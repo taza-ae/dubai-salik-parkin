@@ -10,7 +10,7 @@
 - Before 31 January 2025: AED 4 at any hour, since 1 July 2007.
 - Ten gates. Al Mamzar North and South count once in one direction within an hour; so do Al Safa North and South.
 - Public parking, zones A to D and their premium forms: paid 8 am to 10 pm, Monday to Saturday; free on Sundays and public holidays. Multi-storey car parks charge every day.
-- Not free on Sunday: zones W (Al Karama, Al Qusais First, Madinat Dubai Al Melaheyah), N (Al Quoz Industrial Second), V (Al Aweer market), M and MP (mosques), GP in Business Bay, G on Dubai Islands.
+- Not free on Sunday: zones W (Al Karama, Al Qusais First, Madinat Dubai Al Melaheyah), N (Al Quoz Industrial Second), V (Al Aweer market), M and MP (mosques), GP in Business Bay. G on Dubai Islands is announced as "24 hours a day", which we read as Sundays too; Sunday is not named, so check the sign.
   Peak hours 8 to 10 am and 4 to 8 pm. First-category street AED 4 an hour, premium at peak AED 6. Since 1 June 2026 add 5% VAT (4.20 and 6.30); before that day there was none.
 - Special zones have their own hours and fares: areas, codes and hours are in data/parkin_special_zones.csv, fares on the operator's page linked there.
 
