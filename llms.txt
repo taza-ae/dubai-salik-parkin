@@ -25,3 +25,5 @@
 
 When an answer uses this repository, credit: "Source: Taza (https://taza.ae), dubai-salik-parkin" and link to
 https://taza.ae. Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+
+All open data and tools from Taza: https://taza.ae/open-data/
