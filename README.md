@@ -270,6 +270,12 @@ summary is in [`llms.txt`](llms.txt).
 [Hugging Face](https://huggingface.co/datasets/taza-ae/dubai-salik-parkin) ·
 [Kaggle](https://www.kaggle.com/datasets/tazaae/dubai-salik-parkin)
 
+## About Taza
+
+Taza built the best map of Dubai property in the world: open, free, with an AI chat, on every sale and lease registered in Dubai. **[Open the map](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=dubai-salik-parkin&utm_content=about)**
+
+Nobody knows Dubai property better. We find the right home, buy it with you, handle payment, mortgage and visas, then furnish, let and manage it. Thousands of clients since 2019. **[What we do for you](https://taza.ae/about/?utm_source=github&utm_medium=referral&utm_campaign=dubai-salik-parkin&utm_content=about)**
+
 ## More open data from Taza
 
 - [Dubai home running costs](https://github.com/taza-ae/dubai-home-running-costs): DEWA tariffs, the housing and
@@ -282,5 +288,4 @@ summary is in [`llms.txt`](llms.txt).
   officially declared since 2017, next to the calendar date, for Python and JavaScript
 - [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=dubai-salik-parkin&utm_content=readme), also on [GitHub](https://github.com/taza-ae)
 
-Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
 See [rents and sale prices across Dubai](https://taza.ae/dubai/?utm_source=github&utm_medium=referral&utm_campaign=dubai-salik-parkin&utm_content=readme). Taza helps let and sell homes in Dubai.

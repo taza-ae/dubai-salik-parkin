@@ -35,6 +35,12 @@ Synced from GitHub release [{{REF}}]({{RELEASE_URL}}).
 Amounts are before 5% VAT unless a column says otherwise; VAT was added to tolls and parking on 1 June 2026. No gate coordinates and no parking zone outlines. Fares of
 special zones stand only on the operator's page, which is linked. This is a reference, not a bill.
 
+## About Taza
+
+Taza built the best map of Dubai property in the world: open, free, with an AI chat, on every sale and lease registered in Dubai. **[Open the map](https://taza.ae/)**
+
+Nobody knows Dubai property better. We find the right home, buy it with you, handle payment, mortgage and visas, then furnish, let and manage it. Thousands of clients since 2019. **[What we do for you](https://taza.ae/about/)**
+
 ## Credit
 
 `{{CREDIT}}` · CC BY 4.0. Tolls and fees are set by the Government of Dubai and its operators; not endorsed by them.
